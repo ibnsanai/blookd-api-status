@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Blookd hybrid transition: business status, delivered value and remaining production steps in Russian and English." />
+    <title>Blookd — Hybrid transition status / Статус перехода</title>
+    <style>
+      :root {
+        --bg: #f4f6fa;
+        --panel: #fff;
+        --ink: #172033;
+        --muted: #5d687b;
+        --line: #dce2ec;
+        --accent: #3157c8;
+        --ok: #14734b;
+        --warn: #955800;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      }
+      main { width: min(1000px, calc(100% - 30px)); margin: 25px auto 45px; }
+      nav { margin: 0 0 12px; }
+      header, section {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 21px 24px;
+        margin-bottom: 13px;
+      }
+      header { border-top: 4px solid var(--accent); }
+      h1 { font-size: 29px; line-height: 1.22; margin: 0 0 8px; }
+      h2 { font-size: 20px; line-height: 1.3; margin: 0 0 9px; }
+      h3 { font-size: 16px; margin: 12px 0 5px; }
+      p, li { margin: 6px 0; }
+      ul, ol { margin: 6px 0; padding-left: 23px; }
+      a { color: var(--accent); }
+      .muted { color: var(--muted); }
+      .lead { font-size: 17px; }
+      .badge {
+        display: inline-block;
+        border-radius: 999px;
+        padding: 3px 10px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .done { color: var(--ok); background: #e8f6ef; }
+      .next { color: var(--warn); background: #fff4db; }
+      .callout {
+        border-left: 4px solid var(--ok);
+        background: #edf8f2;
+        padding: 11px 14px;
+        margin-top: 13px;
+      }
+      .callout.next-step { border-left-color: var(--warn); background: #fff8e8; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+      .mini { border: 1px solid var(--line); border-radius: 9px; padding: 12px 14px; }
+      .mini h3 { margin-top: 0; }
+      .numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+      .number { border: 1px solid var(--line); border-radius: 9px; padding: 11px; }
+      .number strong { display: block; color: var(--accent); font-size: 23px; }
+      .number span { color: var(--muted); font-size: 12px; }
+      .english { border-top: 3px solid var(--accent); padding-top: 20px; }
+      footer { color: var(--muted); font-size: 13px; padding: 0 5px; }
+      @media (max-width: 700px) {
+        main { width: calc(100% - 16px); margin-top: 10px; }
+        header, section { padding: 16px; }
+        .grid, .numbers { grid-template-columns: 1fr; }
+        h1 { font-size: 25px; }
+      }
+      @media print {
+        body { background: #fff; font-size: 10.5pt; }
+        main { width: 100%; margin: 0; }
+        header, section { padding: 12px 15px; margin-bottom: 8px; }
+        h1 { font-size: 22pt; }
+        h2 { font-size: 15pt; }
+        .english { break-before: page; }
+        section, .mini, .number { break-inside: avoid; }
+        nav { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Language / Язык">
+        <a href="#ru">Русский</a> · <a href="#en">English</a> ·
+        <a href="../index.html">Все отчёты / All reports</a>
+      </nav>
+
+      <div id="ru" lang="ru">
+        <header>
+          <span class="badge done">Тестовый переход завершён</span>
+          <h1>Blookd: что уже сделано и что осталось перед запуском для реальных пользователей</h1>
+          <p class="muted">Отчёт для проект-менеджера · 3 декабря 2026 · Русская версия</p>
+          <p class="lead">
+            Мы перенесли согласованные задачи в отдельные службы на тестовой
+            площадке. Основная система продолжает вести записи, платежи, клиентов
+            и каталог. Пользовательские сценарии и ответы сохранены. Реальная
+            рабочая площадка пока не менялась.
+          </p>
+          <div class="callout">
+            <strong>Итог:</strong> тестовая гибридная версия готова к приёмочным
+            проверкам. Это ещё не разрешение запускать её для всех реальных
+            пользователей: сначала нужен период наблюдения и отдельное решение.
+          </div>
+        </header>
+
+        <section>
+          <h2>1. Что сделано и где сейчас работает</h2>
+          <div class="grid">
+            <div class="mini">
+              <h3>Записи, платежи и клиенты</h3>
+              <p>Остаются в основной системе. Отмены, возвраты и права доступа не были вынесены в непроверенные отдельные части.</p>
+            </div>
+            <div class="mini">
+              <h3>Финансовые отчёты</h3>
+              <p>На тестовой площадке все согласованные отчёты Revenue, Bookings и Clients, включая PDF, XLSX и отправку по email, выполняются отдельной службой отчётности.</p>
+            </div>
+            <div class="mini">
+              <h3>Уведомления</h3>
+              <p>Обычные push, SMS, email и уведомления в браузере передаются отдельной службе. Коды входа и смены контактов намеренно оставлены на прежнем защищённом пути.</p>
+            </div>
+            <div class="mini">
+              <h3>Работа сайта</h3>
+              <p>Все 121 согласованные операции сайта проходят через отдельную точку входа. Мобильные-only сценарии не добавлялись. Проверенные ответы сайта и основной системы совпадают.</p>
+            </div>
+          </div>
+          <p>
+            Небольшая экспериментальная служба для карточек провайдеров больше не
+            нужна отдельно: её работа возвращена в основную систему. Это уменьшает
+            количество частей, которыми нужно управлять.
+          </p>
+        </section>
+
+        <section>
+          <h2>2. Что оптимизировано и какую пользу это даёт</h2>
+          <ul>
+            <li><strong>Меньше взаимного мешания:</strong> тяжёлые отчёты не конкурируют с обычными записями и действиями пользователей.</li>
+            <li><strong>Надёжнее уведомления:</strong> отправка отделена от бизнес-операции; повторная обработка не должна создавать дубликаты.</li>
+            <li><strong>Безопаснее изменения сайта:</strong> новый вход только передаёт работу существующим правилам, а не дублирует их.</li>
+            <li><strong>Меньше операционной сложности:</strong> экспериментальная служба карточек провайдеров убрана.</li>
+            <li><strong>Быстрый возврат:</strong> прежние способы выполнения сохранены, поэтому любую перенесённую группу можно вернуть без срочной разработки.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>3. Как подтверждена готовность</h2>
+          <div class="numbers">
+            <div class="number"><strong>4432</strong><span>проверки бизнес-правил прошли</span></div>
+            <div class="number"><strong>1399</strong><span>сценариев совместной работы прошли</span></div>
+            <div class="number"><strong>10</strong><span>сигналов состояния сейчас в норме</span></div>
+          </div>
+          <ul>
+            <li>Действительно проверены вход, чтение данных провайдера, финансовый отчёт и их совпадение через старый и новый пути.</li>
+            <li>Возврат к прежнему варианту и повторное включение выполнены для каждой службы.</li>
+            <li>Резервная копия была ранее проверена реальным восстановлением.</li>
+            <li>Незавершённых или необъяснённых повторных отправок в финальной проверке нет.</li>
+            <li>Единый экран показывает состояние всех четырёх частей; при проблеме предусмотрено письмо ответственному.</li>
+          </ul>
+          <p class="muted">
+            Во время работы были найдены и исправлены отличия во входе на сайт,
+            формате одного отказа доступа, одновременном запуске фоновых задач и
+            частоте завершения списка ожидания. После исправлений проверки чистые.
+          </p>
+        </section>
+
+        <section>
+          <h2>4. Что осталось перед запуском на реальной площадке</h2>
+          <ol>
+            <li><strong>Выдержать наблюдение до 17 декабря 2026.</strong> Проверять реальные тестовые операции, отсутствие дублей, потерянных уведомлений и расхождений в отчётах.</li>
+            <li><strong>Проверить фактический трафик сайта и мобильных приложений.</strong> Убедиться, что на реальной площадке будут перенесены только согласованные операции.</li>
+            <li><strong>Подготовить реальную площадку отдельно.</strong> Подтвердить доступы, ограничения прав, резервное восстановление, оповещения, допустимую скорость и ответственных.</li>
+            <li><strong>Запускать по одной службе.</strong> Сначала небольшая группа, затем расширение после проверки. Не переключать всё одним решением.</li>
+            <li><strong>Не удалять прежние пути заранее.</strong> Их удаление — отдельное решение после стабильной работы на реальной площадке.</li>
+            <li><strong>Единый аккаунт — отдельный будущий проект.</strong> Он не входит в текущий запуск и требует отдельного анализа правил объединения пользователей.</li>
+          </ol>
+          <div class="callout next-step">
+            <strong>Следующее управленческое решение:</strong> провести приёмочное
+            тестирование на тестовой площадке и после периода наблюдения отдельно
+            решить, какая служба первой получит реальных пользователей.
+          </div>
+        </section>
+
+        <footer>
+          Связанный документ: <a href="hybrid-business-roadmap-2026-11-26.html">план перехода и ожидаемая польза по этапам</a>.
+        </footer>
+      </div>
+
+      <div id="en" lang="en" class="english">
+        <header>
+          <span class="badge done">Test transition completed</span>
+          <h1>Blookd: what has been delivered and what remains before the live launch</h1>
+          <p class="muted">Project manager report · 3 December 2026 · English version</p>
+          <p class="lead">
+            The agreed work has been moved into separate services on the test
+            environment. The main system still handles bookings, payments,
+            customers and the catalogue. User journeys and responses remain
+            unchanged. The live environment has not been changed.
+          </p>
+          <div class="callout">
+            <strong>Bottom line:</strong> the hybrid test version is ready for
+            acceptance testing. This is not approval for a full live launch:
+            observation and a separate go-live decision come first.
+          </div>
+        </header>
+
+        <section>
+          <h2>1. What has been delivered and where it runs</h2>
+          <div class="grid">
+            <div class="mini">
+              <h3>Bookings, payments and customers</h3>
+              <p>They remain in the main system. Cancellations, refunds and access rules have not been moved into unproven separate components.</p>
+            </div>
+            <div class="mini">
+              <h3>Financial reports</h3>
+              <p>All agreed Revenue, Bookings and Clients reports, including PDF, XLSX and email delivery, now run in a separate reporting service on the test environment.</p>
+            </div>
+            <div class="mini">
+              <h3>Notifications</h3>
+              <p>Regular push, SMS, email and browser notifications are handled by a separate service. Sign-in and contact-change codes deliberately remain on the existing secure path.</p>
+            </div>
+            <div class="mini">
+              <h3>Website operations</h3>
+              <p>All 121 agreed website operations now pass through a separate entry point. Mobile-only journeys were not added. Verified website and main-system responses match.</p>
+            </div>
+          </div>
+          <p>
+            The small experimental service for provider cards is no longer needed
+            separately: its work has returned to the main system. This reduces the
+            number of components to operate.
+          </p>
+        </section>
+
+        <section>
+          <h2>2. What has improved for the business</h2>
+          <ul>
+            <li><strong>Less interference:</strong> heavy reports no longer compete with everyday bookings and user actions.</li>
+            <li><strong>More reliable notifications:</strong> delivery is separated from the business action, and repeated processing must not create duplicates.</li>
+            <li><strong>Safer website changes:</strong> the new entry point reuses existing rules instead of duplicating them.</li>
+            <li><strong>Less operational complexity:</strong> the experimental provider-card service has been retired.</li>
+            <li><strong>Fast reversal:</strong> previous execution paths remain available, so each transferred group can be reversed without emergency development.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>3. How readiness was confirmed</h2>
+          <div class="numbers">
+            <div class="number"><strong>4432</strong><span>business-rule checks passed</span></div>
+            <div class="number"><strong>1399</strong><span>cross-service scenarios passed</span></div>
+            <div class="number"><strong>10</strong><span>health signals currently normal</span></div>
+          </div>
+          <ul>
+            <li>Sign-in, provider data and financial reporting were exercised through both the previous and new paths, with matching results.</li>
+            <li>Reversal and restoration were verified for every service.</li>
+            <li>The backup had previously been proven through an actual restore.</li>
+            <li>The final checks found no unfinished or unexplained duplicate deliveries.</li>
+            <li>One screen shows the state of all four parts, with email notification to the responsible owner when a problem occurs.</li>
+          </ul>
+          <p class="muted">
+            Testing found and fixed differences in website sign-in, one access-denied
+            response, simultaneous background work and the waitlist expiry schedule.
+            All checks were clean after the fixes.
+          </p>
+        </section>
+
+        <section>
+          <h2>4. What remains before the live launch</h2>
+          <ol>
+            <li><strong>Observe the system until 17 December 2026.</strong> Review real test operations for duplicates, missed notifications and reporting differences.</li>
+            <li><strong>Review actual website and mobile traffic.</strong> Confirm that only the agreed operations will be transferred on the live environment.</li>
+            <li><strong>Prepare the live environment separately.</strong> Confirm access, limited permissions, backup recovery, notifications, acceptable performance and accountable owners.</li>
+            <li><strong>Launch one service at a time.</strong> Start with a small group and expand only after verification. Do not switch everything at once.</li>
+            <li><strong>Keep the previous paths for now.</strong> Their removal is a separate decision after stable live operation.</li>
+            <li><strong>A unified account remains a separate future project.</strong> It is outside this launch and needs its own rules for linking people across businesses.</li>
+          </ol>
+          <div class="callout next-step">
+            <strong>Next management decision:</strong> complete acceptance testing
+            on the test environment, then decide separately which service should
+            be the first to receive live users after the observation period.
+          </div>
+        </section>
+
+        <footer>
+          Related document: <a href="hybrid-business-roadmap-2026-11-26.html">the transition plan and expected value by stage</a>.
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>
