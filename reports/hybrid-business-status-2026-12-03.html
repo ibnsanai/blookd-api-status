@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="description" content="Blookd hybrid architecture: detailed product scope, technical evidence and production rollout status in English and Russian." />
-    <title>Blookd — Hybrid production readiness / Готовность гибридной версии</title>
+    <meta name="description" content="Blookd hybrid transition: product scope, business value and remaining live-launch work in English and Russian." />
+    <title>Blookd — Hybrid transition status / Статус гибридного перехода</title>
     <style>
       :root {
         --bg: #f4f6fa;
@@ -39,7 +39,6 @@
       p, li { margin: 6px 0; }
       ul, ol { margin: 6px 0; padding-left: 23px; }
       a { color: var(--accent); }
-      code { background: #eef1f7; border-radius: 3px; padding: 1px 4px; }
       .muted { color: var(--muted); }
       .lead { font-size: 17px; }
       .badge {
@@ -95,340 +94,320 @@
 
       <div id="en" lang="en">
         <header>
-          <span class="badge done">Pre-prod hybrid rollout completed</span>
-          <h1>Blookd: delivered hybrid scope and the remaining production work</h1>
+          <span class="badge done">Test hybrid version is ready</span>
+          <h1>Blookd: what has changed and what remains before the live launch</h1>
           <p class="muted">Project manager report · 3 December 2026 · English version first</p>
           <p class="lead">
-            The agreed hybrid architecture is running on pre-prod. Core retains
-            transactional business logic; Reporting, Notification and Web BFF run
-            as separate services. Public routes, mobile compatibility and response
-            contracts are preserved. Production has not been changed.
+            Reporting, notifications and website traffic now have separate homes
+            on the test environment. Bookings, payments and customer data remain
+            in the main system. Existing user journeys and responses are preserved.
+            The live environment has not been changed.
           </p>
           <div class="callout">
-            <strong>Status:</strong> ready for acceptance testing on pre-prod.
-            This is not a production go-live approval. The remaining gate is a
-            14-day observation period followed by an owner-controlled, service-by-service rollout.
+            <strong>Bottom line:</strong> the test version is ready for acceptance
+            testing. A full live launch still requires observation, production
+            checks and a separate decision for each service.
           </div>
         </header>
 
         <section>
-          <h2>1. Product functionality: what runs where</h2>
-          <h3>Core API — Client, Biz and transactional operations</h3>
+          <h2>1. What runs where now</h2>
+          <h3>Main system — Client, Biz and core business operations</h3>
           <p>
-            Core still owns bookings, appointment changes, cancellations, no-show,
-            rescheduling, payment attempts, payment links, refunds, cancellation
-            fees, customer/provider records, provider-client relations and the
-            service/product catalogue. These operations share database state and
-            transactions, so they were deliberately not split into new services.
+            The main system remains responsible for Client bookings, appointment
+            changes, cancellations, no-shows and rescheduling; Biz customers,
+            invitations, services, products, locations and schedules; payment
+            attempts, payment links, refunds and cancellation fees. These functions
+            share customer and financial data, so they were not split prematurely.
           </p>
           <p>
-            Client and Biz mobile behaviour remains covered by the existing API.
-            Provider slug/card resolution, tested as a separate extraction pilot,
-            has been returned to Core; that small standalone service was retired.
-          </p>
-
-          <h3>Reporting service — professional financial reporting</h3>
-          <p>
-            The professional/Biz financial area now uses Reporting for 100% of
-            pre-prod providers for:
-          </p>
-          <ul>
-            <li><strong>Revenue:</strong> income, refunds and booking-related totals;</li>
-            <li><strong>Bookings:</strong> appointment volumes and statuses;</li>
-            <li><strong>Clients:</strong> client-oriented financial and visit data;</li>
-            <li>the corresponding PDF/XLSX files and report email delivery.</li>
-          </ul>
-          <p>
-            Core still authorizes the professional and selects the requested period
-            and locations. Reporting performs the heavy calculation and document
-            generation. Repeated request IDs reuse stored results; uncertain email
-            delivery is not blindly retried.
+            Client and Biz mobile behaviour remains unchanged. The experimental
+            separate handling of provider cards was returned to the main system,
+            removing one unnecessary component.
           </p>
 
-          <h3>Notification worker — 34 ordinary event types</h3>
-          <p>Push, SMS, email and browser Web Push are now delivered through Notification for:</p>
+          <h3>Professional financial reports</h3>
+          <p>
+            The professional/Biz reporting area now uses a separate reporting
+            service for every test provider for:
+          </p>
           <ul>
-            <li>booking created/confirmed/updated/rescheduled/cancelled/no-show/expired and completion;</li>
-            <li>appointment and review reminders, reviews, replies, feedback and followers;</li>
-            <li>payment confirmed/failed/required/refunded and cancellation-fee outcomes;</li>
-            <li>chat messages, block/unblock and incoming/ended video calls;</li>
-            <li>waitlist creation/openings, promotions, marketing updates and provider-client app linking;</li>
-            <li>provider-client invitations, payment-link SMS and Contact Us support email.</li>
+            <li><strong>Revenue:</strong> income, refunds and booking totals;</li>
+            <li><strong>Bookings:</strong> appointment counts and statuses;</li>
+            <li><strong>Clients:</strong> client spending and visit data;</li>
+            <li>the corresponding PDF/XLSX files and email delivery.</li>
           </ul>
           <p>
-            The business record and its outbox event are saved atomically. The
-            worker tracks delivery attempts, retry and dead-letter states. OTP,
-            password-reset and email/phone-change codes remain on the direct secure
-            path; their secrets are not stored in notification events.
+            The main system still checks the professional, period and locations.
+            The reporting service performs the heavier calculations and document
+            creation. A repeated request can reuse the existing result, and an
+            uncertain email outcome is not sent again blindly.
           </p>
 
-          <h3>Web BFF — 121 explicitly audited website operations</h3>
-          <p>Only registered method+path combinations are accepted. The current pre-prod scope includes:</p>
+          <h3>Customer and professional notifications</h3>
+          <p>A separate notification service now handles ordinary push, SMS, email and browser messages for:</p>
           <ul>
-            <li>public catalogue search, categories, provider details, reviews, products and available slots;</li>
-            <li>customer/provider registration, login, session and password-reset calls;</li>
-            <li>appointment lists, homescreen, booking writes, payment notifications and review replies;</li>
-            <li>client management and invitations, service/product catalogue changes;</li>
-            <li>locations, schedules, time-offs, profile details and notification settings;</li>
-            <li>payment history, readiness and approved Stripe account operations;</li>
-            <li>professional reports, forms, rebooking, team, receptionist, website and audited AI operations;</li>
-            <li>works, promos, posts, chat, upload presigning and Web Push subscription management.</li>
+            <li>new, changed, cancelled, completed and missed appointments;</li>
+            <li>appointment reminders, reviews, replies and customer feedback;</li>
+            <li>payment success, failure, refund and cancellation-fee outcomes;</li>
+            <li>chat, video calls, waitlist updates, promotions and new followers;</li>
+            <li>customer invitations, payment-link SMS and Contact Us emails.</li>
           </ul>
           <p>
-            BFF does not own business data or duplicate business rules. It forwards
-            to the existing Core routers, preserving authorization, ownership,
-            validation and response bodies. Mobile-only routes, webhooks, arbitrary
-            proxying and direct file uploads are not exposed through BFF.
+            Sign-in, password-reset and contact-change codes remain on the existing
+            protected path. Notification preferences, muted conversations and
+            missing devices continue to be respected.
+          </p>
+
+          <h3>Website operations — 121 checked operations</h3>
+          <p>The separate website entry point now covers the agreed operations for:</p>
+          <ul>
+            <li>finding providers, viewing their details and choosing available times;</li>
+            <li>registration, sign-in, sessions and password reset;</li>
+            <li>booking management, payment actions and review replies;</li>
+            <li>customers, invitations, services, products, locations and schedules;</li>
+            <li>professional reports, forms, rebooking, team, receptionist and website settings;</li>
+            <li>works, promotions, posts, chat, upload preparation and browser subscriptions.</li>
+          </ul>
+          <p>
+            It reuses the existing permissions and business rules instead of
+            duplicating them. Mobile-only operations, external callbacks and direct
+            file uploads were not added to this entry point.
           </p>
         </section>
 
         <section>
-          <h2>2. What has been optimized</h2>
+          <h2>2. What this improves</h2>
           <ul>
-            <li><strong>Less load contention:</strong> PDF/XLSX generation and financial queries no longer compete with Core request processing.</li>
-            <li><strong>Independent notification delivery:</strong> APNs/FCM, Twilio, SMTP and browser delivery run outside the API process.</li>
-            <li><strong>Independent web entry point:</strong> website traffic can be routed, limited and rolled back by route group without changing mobile routing.</li>
-            <li><strong>Controlled data access:</strong> Reporting and Notification use restricted database permissions and private service credentials.</li>
-            <li><strong>Lower operational overhead:</strong> the unnecessary provider-share sidecar has been removed.</li>
-            <li><strong>Reversible rollout:</strong> local executors, Core routes, rollback images and configuration switches remain available.</li>
+            <li><strong>Heavy reports interfere less</strong> with bookings and other everyday actions.</li>
+            <li><strong>Notifications are more reliable</strong> because delivery is tracked separately from the original action.</li>
+            <li><strong>Website changes are safer</strong> because existing access and ownership rules remain authoritative.</li>
+            <li><strong>Fewer components need daily attention</strong> after retiring the provider-card experiment.</li>
+            <li><strong>Every transferred area can be reversed</strong> without emergency development; previous execution paths remain available.</li>
           </ul>
         </section>
 
         <section>
-          <h2>3. Verification and current operating evidence</h2>
+          <h2>3. Evidence from the test environment</h2>
           <div class="numbers">
-            <div class="number"><strong>4432</strong><span>unit tests passed; none failed</span></div>
-            <div class="number"><strong>1399</strong><span>MySQL 8.0 API tests passed; none failed</span></div>
-            <div class="number"><strong>10</strong><span>CloudWatch alarms currently OK</span></div>
+            <div class="number"><strong>4432</strong><span>business-rule checks passed</span></div>
+            <div class="number"><strong>1399</strong><span>combined database/API scenarios passed</span></div>
+            <div class="number"><strong>10</strong><span>monitoring signals currently normal</span></div>
           </div>
           <ul>
-            <li>TypeScript, production build, architecture boundaries, migration manifest and sensitive-artifact checks passed.</li>
-            <li>Every BFF route group was enabled separately and compared with Core and the external URL. No status/body mismatches remained.</li>
-            <li>A real provider website read and Revenue report returned 200 through both Core and BFF with identical bodies.</li>
-            <li>A fresh Core → Reporting PDF completed successfully. Reporting has six completed records and no running/failed/uncertain records.</li>
-            <li>All 34 notification kinds passed an expired-event contract rehearsal without external delivery. Real invite/payment-link flows had passed earlier.</li>
-            <li>No dead, failed, sending or processed-without-attempt notification records remained after cleanup.</li>
-            <li>Rollback and restoration were exercised for Core, Reporting, Notification and BFF route groups.</li>
-            <li>Backup restoration was verified previously; the temporary restored database was removed.</li>
+            <li>Provider website data and a Revenue report returned the same results through the previous and new paths.</li>
+            <li>A fresh financial PDF was generated successfully. No unfinished or failed report records remained.</li>
+            <li>Every notification category passed its contract check without unnecessary real messages. Real invitation and payment-link flows had passed earlier.</li>
+            <li>No unfinished, failed or unexplained duplicate notification deliveries remained after cleanup.</li>
+            <li>Rollback and restoration were exercised for every service.</li>
+            <li>Backup recovery was previously proven with a real restored database.</li>
           </ul>
           <p>
-            CloudWatch dashboard <code>blookd-hybrid-pre-prod</code> contains separate
-            Core, Reporting, Notification and Web BFF sections. The host publishes
-            health/readiness every minute. Error and dead-letter alarms use the
-            existing SNS email route; an ALARM→OK delivery rehearsal was completed.
+            One monitoring screen now covers all four parts. Health is checked every
+            minute, and problems generate an email to the responsible owner. The
+            email route was tested by deliberately raising and clearing an alert.
           </p>
         </section>
 
         <section>
-          <h2>4. Issues found during the pre-prod rollout and resolved</h2>
+          <h2>4. Issues found and resolved during testing</h2>
           <ul>
-            <li><strong>Website 401:</strong> the Core Express re-entry lost the original URL; fixed in <code>8b55cc41</code>.</li>
-            <li><strong>Missing <code>data:null</code> in a v3 403 response:</strong> the internal base URL was retained; fixed in <code>fc456f53</code>.</li>
-            <li><strong>Concurrent cron deadlocks:</strong> lock creation used SELECT+INSERT and gap locks; replaced with an atomic upsert in <code>d2c5e71b</code>.</li>
-            <li><strong>Waitlist expiry timing:</strong> <code>0 */5 * * *</code> meant every five hours, while alerting expected five minutes; corrected in <code>4465b030</code>. The Core alarm recovered after clean target cycles.</li>
+            <li>A website session could be rejected after being forwarded internally; the original request address is now preserved.</li>
+            <li>One access-denied response missed a required response field; the format now matches the existing contract.</li>
+            <li>Simultaneous scheduled work could conflict when creating its lock; the lock is now created atomically.</li>
+            <li>Waitlist expiry was configured for every five hours instead of five minutes; the schedule now matches the intended business timing.</li>
           </ul>
+          <p class="muted">All related checks and monitoring returned to a clean state after these fixes.</p>
         </section>
 
         <section>
-          <h2>5. What remains before and during production rollout</h2>
+          <h2>5. What remains before the live launch</h2>
           <ol>
-            <li><strong>Complete the 14-day full-cohort observation, until 17 December 2026.</strong> Review real business events, duplicates, missed deliveries, report parity, latency and error rates. Synthetic checks do not replace this evidence.</li>
-            <li><strong>Review actual web/mobile access logs.</strong> Confirm which routes are genuinely used by the website and ensure that mobile-only traffic is not unintentionally moved.</li>
-            <li><strong>Complete Reporting production checks.</strong> Validate a real monthly reporting cycle, final read-only grants and an isolated OOM/timeout/process-kill rehearsal. The accepted shared-host pre-prod OOM risk is not a production rehearsal.</li>
-            <li><strong>Prepare production separately.</strong> Create separate credentials, private networking and least-privilege DB identities; verify strict environment configuration, backup/restore, dashboards and real alert recipients. Pre-prod credentials must not be reused.</li>
-            <li><strong>Publish immutable images and review migrations.</strong> Record commit, image digest and migration ledger. Apply only reviewed additive migrations.</li>
-            <li><strong>Deploy dark, then enable one cohort at a time.</strong> Recommended order: Reporting → Notification → Web BFF. Start with a small provider/route group, compare results, expand gradually and retain an immediate rollback.</li>
-            <li><strong>Keep previous paths during stabilization.</strong> Removing local executors, Core routes, sidecar evidence or old images is a separate later release decision.</li>
+            <li><strong>Observe the full test setup until 17 December 2026.</strong> Review real operations for duplicates, missed notifications, reporting differences, speed and errors.</li>
+            <li><strong>Review actual website and mobile usage.</strong> Only confirmed website operations should be transferred; mobile-only traffic must remain untouched.</li>
+            <li><strong>Finish production reporting checks.</strong> Verify a real monthly reporting cycle and rehearse resource exhaustion, timeouts and sudden process stops in isolation.</li>
+            <li><strong>Prepare production separately.</strong> Use separate access credentials and minimum permissions; verify recovery, monitoring and alert recipients. Test credentials must not be reused.</li>
+            <li><strong>Launch one service at a time.</strong> Start without users, then select a small provider or website group, compare results and expand gradually with an immediate rollback option.</li>
+            <li><strong>Keep the previous paths during stabilization.</strong> Removing them is a separate decision after stable live operation.</li>
           </ol>
         </section>
 
         <section>
-          <h2>6. Identity remains a separate programme</h2>
+          <h2>6. Unified accounts remain a separate project</h2>
           <p>
-            The proposed Identity service would provide one registration/login
-            point for future Blookd businesses, with its own database and Cognito
-            as the initial password/token provider. It has not been implemented or
-            deployed. Account linking, duplicate email/phone ownership, social
-            sign-in, session migration and rollback require separate business and
+            The future Identity service would provide one registration and sign-in
+            point across Blookd businesses. It has not been deployed. Rules for
+            linking one person across businesses, duplicate email/phone ownership,
+            social sign-in and existing sessions require separate product and
             security decisions.
           </p>
           <div class="callout next-step">
-            <strong>Next management decision:</strong> complete pre-prod acceptance
-            and observation, then authorize a separate production rollout for one
-            named service. No automatic production launch or Identity work is implied.
+            <strong>Next management decision:</strong> finish acceptance testing and
+            observation, then authorize a live rollout for one named service. This
+            report does not authorize an automatic production launch or Identity work.
           </div>
         </section>
 
         <footer>
-          Related document: <a href="hybrid-business-roadmap-2026-11-26.html">the original business roadmap and expected value by stage</a>.
+          Related document: <a href="hybrid-business-roadmap-2026-11-26.html">the business roadmap and expected value by stage</a>.
         </footer>
       </div>
 
       <div id="ru" lang="ru" class="russian">
         <header>
-          <span class="badge done">Гибридный pre-prod rollout завершён</span>
-          <h1>Blookd: что перенесено и что осталось перед production</h1>
+          <span class="badge done">Тестовая гибридная версия готова</span>
+          <h1>Blookd: что изменилось и что осталось перед запуском для реальных пользователей</h1>
           <p class="muted">Отчёт для проект-менеджера · 3 декабря 2026 · Русская версия после английской</p>
           <p class="lead">
-            Согласованная гибридная архитектура работает на pre-prod. Core сохраняет
-            транзакционную бизнес-логику; Reporting, Notification и Web BFF работают
-            отдельно. Публичные routes, мобильная совместимость и контракты ответов
-            сохранены. Production не менялся.
+            Отчёты, уведомления и работа сайта получили отдельные службы на тестовой
+            площадке. Записи, платежи и данные клиентов остаются в основной системе.
+            Привычные сценарии и ответы сохранены. Реальная рабочая площадка пока
+            не менялась.
           </p>
           <div class="callout">
-            <strong>Статус:</strong> версия готова к приёмочному тестированию на
-            pre-prod. Это не разрешение на production запуск. Остались 14 дней
-            наблюдения и затем поэтапный rollout каждой службы под контролем владельца.
+            <strong>Итог:</strong> версия готова к приёмочному тестированию. Полный
+            запуск для реальных пользователей требует наблюдения, отдельных проверок
+            production и самостоятельного решения по каждой службе.
           </div>
         </header>
 
         <section>
-          <h2>1. Функциональность продукта: что где работает</h2>
-          <h3>Core API — Client, Biz и транзакционные операции</h3>
+          <h2>1. Что где сейчас работает</h2>
+          <h3>Основная система — Client, Biz и ключевые операции</h3>
           <p>
-            Core по-прежнему отвечает за записи, изменение appointments, отмену,
-            no-show, reschedule, payment attempts, payment links, refunds,
-            cancellation fees, карточки клиентов и провайдеров, provider-client
-            связи и каталог услуг/продуктов. Эти операции используют общие данные
-            и транзакции, поэтому намеренно не разделялись на новые сервисы.
+            Основная система по-прежнему отвечает за записи Client, изменение,
+            отмену, no-show и перенос appointments; клиентов Biz, приглашения,
+            услуги, продукты, локации и расписания; payment attempts, payment links,
+            возвраты и cancellation fees. Эти функции используют общие клиентские
+            и финансовые данные, поэтому не разделялись преждевременно.
           </p>
           <p>
-            Поведение мобильных Client и Biz сохранено через существующий API.
-            Получение provider slug/card, которое тестировалось как отдельный pilot,
-            возвращено в Core; небольшой standalone provider-share сервис выведен.
+            Поведение мобильных Client и Biz не изменилось. Экспериментальное
+            отдельное обслуживание карточек провайдеров возвращено в основную
+            систему, поэтому одним компонентом меньше.
           </p>
 
-          <h3>Reporting — финансовые отчёты профессионала</h3>
-          <p>Кабинет профессионала/Biz на pre-prod использует Reporting для 100% провайдеров для:</p>
+          <h3>Финансовые отчёты профессионала</h3>
+          <p>Кабинет профессионала/Biz использует отдельную службу отчётности для всех тестовых провайдеров для:</p>
           <ul>
-            <li><strong>Revenue:</strong> дохода, возвратов и связанных с записями итогов;</li>
+            <li><strong>Revenue:</strong> дохода, возвратов и итогов по записям;</li>
             <li><strong>Bookings:</strong> количества и статусов записей;</li>
-            <li><strong>Clients:</strong> клиентских финансовых данных и посещений;</li>
-            <li>соответствующих PDF/XLSX и отправки отчёта по email.</li>
+            <li><strong>Clients:</strong> расходов клиентов и данных посещений;</li>
+            <li>соответствующих PDF/XLSX и доставки отчёта по email.</li>
           </ul>
           <p>
-            Core по-прежнему проверяет права профессионала и выбранные период и
-            локации. Reporting выполняет тяжёлые вычисления и формирование документов.
-            Повторный request ID использует сохранённый результат; неопределённая
-            отправка email не повторяется вслепую.
+            Основная система по-прежнему проверяет профессионала, выбранные период
+            и локации. Служба отчётности выполняет тяжёлые вычисления и формирует
+            документы. Повторный запрос может использовать готовый результат, а
+            письмо с неопределённым результатом доставки не отправляется повторно вслепую.
           </p>
 
-          <h3>Notification worker — 34 обычных типа событий</h3>
-          <p>Push, SMS, email и браузерный Web Push теперь доставляются через Notification для:</p>
+          <h3>Уведомления клиентов и профессионалов</h3>
+          <p>Отдельная служба теперь обрабатывает обычные push, SMS, email и браузерные сообщения о:</p>
           <ul>
-            <li>создания, подтверждения, изменения, переноса, отмены, no-show, истечения и завершения записи;</li>
-            <li>напоминаний о записи и отзыве, отзывов, ответов, feedback и новых followers;</li>
-            <li>успеха/ошибки оплаты, required/refunded и результата cancellation fee;</li>
-            <li>сообщений чата, block/unblock и входящего/завершённого video call;</li>
-            <li>waitlist creation/openings, промо, marketing updates и привязки клиента к приложению;</li>
-            <li>приглашений клиентов профессионала, payment-link SMS и Contact Us email.</li>
+            <li>новых, изменённых, отменённых, завершённых и пропущенных записях;</li>
+            <li>напоминаниях, отзывах, ответах и обратной связи;</li>
+            <li>успехе, ошибке, возврате платежа и результате cancellation fee;</li>
+            <li>чате, видеозвонках, waitlist, акциях и новых followers;</li>
+            <li>приглашениях клиентов, payment-link SMS и Contact Us письмах.</li>
           </ul>
           <p>
-            Бизнес-запись и outbox event сохраняются атомарно. Worker отслеживает
-            попытки, retry и dead-letter состояния. OTP, password reset и коды смены
-            email/phone остаются на direct secure path; их секреты не сохраняются
-            в notification events.
+            Коды входа, восстановления пароля и смены контактов остаются на прежнем
+            защищённом пути. Настройки уведомлений, приглушённые чаты и отсутствие
+            устройства по-прежнему учитываются.
           </p>
 
-          <h3>Web BFF — 121 явно проверенная операция сайта</h3>
-          <p>Принимаются только зарегистрированные method+path комбинации. Текущий pre-prod scope:</p>
+          <h3>Работа сайта — 121 проверенная операция</h3>
+          <p>Отдельная точка входа сайта теперь покрывает согласованные операции для:</p>
           <ul>
-            <li>публичный поиск, категории, карточка провайдера, отзывы, продукты и свободные слоты;</li>
-            <li>регистрация, login, session и password-reset клиента/провайдера;</li>
-            <li>список записей, homescreen, booking writes, payment notifications и ответы на отзывы;</li>
-            <li>клиенты и приглашения, изменение каталога услуг и продуктов;</li>
-            <li>локации, расписания, time-offs, профиль и настройки уведомлений;</li>
-            <li>история платежей, readiness и согласованные Stripe account operations;</li>
-            <li>отчёты профессионала, формы, rebooking, команда, receptionist, сайт и проверенные AI-операции;</li>
-            <li>works, promos, posts, chat, upload presign и управление Web Push подписками.</li>
+            <li>поиска провайдеров, просмотра карточек и выбора свободного времени;</li>
+            <li>регистрации, входа, сессии и восстановления пароля;</li>
+            <li>управления записями, действий с оплатой и ответов на отзывы;</li>
+            <li>клиентов, приглашений, услуг, продуктов, локаций и расписаний;</li>
+            <li>отчётов профессионала, форм, rebooking, команды, receptionist и настроек сайта;</li>
+            <li>works, акций, публикаций, чата, подготовки загрузки файлов и браузерных подписок.</li>
           </ul>
           <p>
-            BFF не владеет бизнес-данными и не дублирует правила. Он вызывает те же
-            Core routers, сохраняя авторизацию, ownership, validation и тело ответа.
-            Mobile-only routes, webhooks, произвольный proxy и прямая загрузка файлов
-            через BFF не открываются.
+            Она использует существующие права и бизнес-правила, а не дублирует их.
+            Сценарии только для мобильных приложений, внешние callbacks и прямая
+            загрузка файлов в эту точку не добавлялись.
           </p>
         </section>
 
         <section>
-          <h2>2. Что оптимизировано</h2>
+          <h2>2. Что это улучшает</h2>
           <ul>
-            <li><strong>Меньше конкуренции за ресурсы:</strong> PDF/XLSX и финансовые запросы не конкурируют с обработкой Core requests.</li>
-            <li><strong>Независимая доставка:</strong> APNs/FCM, Twilio, SMTP и браузерные отправки работают вне API-процесса.</li>
-            <li><strong>Отдельный вход сайта:</strong> web-трафик можно ограничивать и откатывать по route group без изменения мобильной маршрутизации.</li>
-            <li><strong>Ограниченный доступ к данным:</strong> Reporting и Notification используют отдельные credentials и ограниченные DB permissions.</li>
-            <li><strong>Меньше эксплуатационной нагрузки:</strong> ненужный provider-share sidecar удалён.</li>
-            <li><strong>Обратимость:</strong> local executors, Core routes, rollback images и configuration switches сохранены.</li>
+            <li><strong>Тяжёлые отчёты меньше мешают</strong> записям и другим повседневным действиям.</li>
+            <li><strong>Уведомления надёжнее,</strong> потому что доставка отслеживается отдельно от исходного действия.</li>
+            <li><strong>Изменения сайта безопаснее:</strong> существующие права доступа и владения остаются главными.</li>
+            <li><strong>Меньше компонентов требуют внимания</strong> после завершения эксперимента с карточками провайдеров.</li>
+            <li><strong>Каждую перенесённую область можно вернуть назад</strong> без срочной разработки; прежние способы выполнения сохранены.</li>
           </ul>
         </section>
 
         <section>
-          <h2>3. Проверки и текущие эксплуатационные доказательства</h2>
+          <h2>3. Доказательства на тестовой площадке</h2>
           <div class="numbers">
-            <div class="number"><strong>4432</strong><span>unit-тестов прошли, падений нет</span></div>
-            <div class="number"><strong>1399</strong><span>MySQL 8.0 API-тестов прошли, падений нет</span></div>
-            <div class="number"><strong>10</strong><span>CloudWatch alarms сейчас OK</span></div>
+            <div class="number"><strong>4432</strong><span>проверки бизнес-правил прошли</span></div>
+            <div class="number"><strong>1399</strong><span>совместных сценариев с базой данных прошли</span></div>
+            <div class="number"><strong>10</strong><span>сигналов наблюдения сейчас в норме</span></div>
           </div>
           <ul>
-            <li>TypeScript, production build, architecture boundaries, migration manifest и sensitive-artifact checks прошли.</li>
-            <li>Каждая BFF route group включалась отдельно и сравнивалась с Core и внешним URL. Расхождений статуса/тела не осталось.</li>
-            <li>Реальные provider website read и Revenue report вернули 200 через Core и BFF с одинаковым телом.</li>
-            <li>Новый Core → Reporting PDF успешно сформирован. В Reporting шесть completed и нет running/failed/uncertain.</li>
-            <li>Все 34 notification kinds прошли expired-event contract rehearsal без внешней доставки. Реальные invite/payment-link flows прошли ранее.</li>
-            <li>После cleanup нет dead, failed, sending или processed-without-attempt записей.</li>
-            <li>Rollback и восстановление проверены для Core, Reporting, Notification и BFF route groups.</li>
-            <li>Backup restoration был проверен ранее; временная восстановленная БД удалена.</li>
+            <li>Данные сайта провайдера и Revenue report совпали через прежний и новый пути.</li>
+            <li>Новый финансовый PDF успешно сформирован. Незавершённых или failed записей отчётов не осталось.</li>
+            <li>Каждая категория уведомлений прошла проверку без лишних реальных сообщений. Реальные invitation и payment-link flows прошли ранее.</li>
+            <li>После очистки нет незавершённых, failed или необъяснённых повторных доставок уведомлений.</li>
+            <li>Возврат и восстановление проверены для каждой службы.</li>
+            <li>Восстановление резервной копии ранее было доказано на реальной восстановленной базе.</li>
           </ul>
           <p>
-            CloudWatch dashboard <code>blookd-hybrid-pre-prod</code> содержит отдельные
-            секции Core, Reporting, Notification и Web BFF. Host ежеминутно публикует
-            health/readiness. Error и dead-letter alarms используют существующий SNS
-            email route; ALARM→OK delivery rehearsal выполнен.
+            Один экран наблюдения покрывает все четыре части. Состояние проверяется
+            ежеминутно, а при проблеме отправляется письмо ответственному. Этот
+            канал проверен намеренным включением и снятием alert.
           </p>
         </section>
 
         <section>
-          <h2>4. Что нашли и исправили во время pre-prod rollout</h2>
+          <h2>4. Что нашли и исправили при тестировании</h2>
           <ul>
-            <li><strong>Website 401:</strong> при повторном входе Express в Core терялся original URL; исправлено в <code>8b55cc41</code>.</li>
-            <li><strong>Потеря <code>data:null</code> в v3 403:</strong> сохранялся внутренний base URL; исправлено в <code>fc456f53</code>.</li>
-            <li><strong>Concurrent cron deadlocks:</strong> SELECT+INSERT создавал gap locks; заменён атомарным upsert в <code>d2c5e71b</code>.</li>
-            <li><strong>Waitlist expiry:</strong> <code>0 */5 * * *</code> означало каждые пять часов, тогда как alert ожидал пять минут; исправлено в <code>4465b030</code>. После чистых target cycles Core alarm восстановлен.</li>
+            <li>Сессия сайта могла отклоняться после внутренней передачи запроса; теперь исходный адрес запроса сохраняется.</li>
+            <li>В одном отказе доступа отсутствовало обязательное поле ответа; формат снова соответствует существующему контракту.</li>
+            <li>Одновременные фоновые задачи могли конфликтовать при создании блокировки; теперь она создаётся атомарно.</li>
+            <li>Waitlist expiry был настроен на каждые пять часов вместо пяти минут; расписание теперь соответствует бизнес-правилу.</li>
           </ul>
+          <p class="muted">После исправлений связанные проверки и мониторинг вернулись в нормальное состояние.</p>
         </section>
 
         <section>
-          <h2>5. Что осталось перед и во время production rollout</h2>
+          <h2>5. Что осталось перед запуском на реальной площадке</h2>
           <ol>
-            <li><strong>Выдержать 14 дней полного cohort, до 17 декабря 2026.</strong> Проверять реальные бизнес-события, дубли, пропущенные доставки, parity отчётов, latency и error rate. Synthetic checks не заменяют это наблюдение.</li>
-            <li><strong>Проверить реальные web/mobile access logs.</strong> Подтвердить, какие routes действительно использует сайт, и не перенести нечаянно mobile-only трафик.</li>
-            <li><strong>Завершить production-проверки Reporting.</strong> Проверить реальный месячный цикл, окончательные read-only grants и изолированные OOM/timeout/process-kill rehearsals. Принятый риск пропуска OOM на общем pre-prod host не заменяет production rehearsal.</li>
-            <li><strong>Подготовить production отдельно.</strong> Создать отдельные credentials, private networking и least-privilege DB identities; проверить strict env, backup/restore, dashboards и реальных получателей alerts. Pre-prod credentials не переиспользовать.</li>
-            <li><strong>Публиковать immutable images и проверять миграции.</strong> Фиксировать commit, image digest и migration ledger. Применять только reviewed additive migrations.</li>
-            <li><strong>Запускать dark и включать по одному cohort.</strong> Рекомендуемый порядок: Reporting → Notification → Web BFF. Сначала небольшая provider/route группа, сравнение, затем постепенное расширение с немедленным rollback.</li>
-            <li><strong>Сохранить прежние пути на стабилизацию.</strong> Удаление local executors, Core routes, sidecar evidence и старых images — отдельное позднее решение.</li>
+            <li><strong>Наблюдать полную тестовую схему до 17 декабря 2026.</strong> Проверять реальные операции, дубли, пропущенные уведомления, расхождения отчётов, скорость и ошибки.</li>
+            <li><strong>Проверить фактическое использование сайта и мобильных приложений.</strong> Переносить только подтверждённые операции сайта; mobile-only трафик не затрагивать.</li>
+            <li><strong>Завершить проверки Reporting для production.</strong> Проверить реальный месячный отчётный цикл и отдельно отрепетировать нехватку ресурсов, timeout и внезапную остановку процесса.</li>
+            <li><strong>Подготовить production отдельно.</strong> Использовать отдельные ключи доступа и минимальные права; проверить восстановление, мониторинг и получателей оповещений. Тестовые ключи не переиспользовать.</li>
+            <li><strong>Запускать по одной службе.</strong> Сначала без пользователей, затем с небольшой группой провайдеров или операций сайта, сравнивать результаты и расширять постепенно с немедленным rollback.</li>
+            <li><strong>Сохранить прежние пути на стабилизацию.</strong> Их удаление — отдельное решение после устойчивой работы на реальной площадке.</li>
           </ol>
         </section>
 
         <section>
-          <h2>6. Identity остаётся отдельной программой</h2>
+          <h2>6. Единый аккаунт остаётся отдельным проектом</h2>
           <p>
-            Предложенный Identity service должен стать единой регистрацией и
-            авторизацией для будущих направлений Blookd, с собственной БД и Cognito
-            как первоначальным password/token provider. Он не реализован и не
-            развёрнут. Связывание аккаунтов, одинаковые email/phone, social sign-in,
-            перенос сессий и rollback требуют отдельных бизнес- и security-решений.
+            Будущий Identity service должен обеспечить единую регистрацию и вход
+            для разных направлений Blookd. Он не развёрнут. Связывание одного
+            человека между бизнесами, одинаковые email/phone, social sign-in и
+            существующие сессии требуют отдельных продуктовых и security-решений.
           </p>
           <div class="callout next-step">
             <strong>Следующее управленческое решение:</strong> завершить приёмку и
-            наблюдение pre-prod, затем отдельно разрешить production rollout одной
-            конкретной службы. Автоматический production запуск или работа над Identity
-            из этого отчёта не следуют.
+            наблюдение, затем разрешить запуск одной конкретной службы на реальной
+            площадке. Этот отчёт не разрешает автоматический production rollout или
+            начало Identity.
           </div>
         </section>
 
         <footer>
-          Связанный документ: <a href="hybrid-business-roadmap-2026-11-26.html">первоначальный бизнес-план и ожидаемая польза по этапам</a>.
+          Связанный документ: <a href="hybrid-business-roadmap-2026-11-26.html">бизнес-план и ожидаемая польза по этапам</a>.
         </footer>
       </div>
     </main>
