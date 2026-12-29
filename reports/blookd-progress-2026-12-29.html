@@ -3,17 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="description" content="Blookd progress from 25 November to 29 December 2026, in English and Russian." />
+    <meta name="description" content="Detailed plain-language Blookd progress report from 25 November to 29 December 2026, in English and Russian." />
     <title>Blookd — Progress report / Отчёт о прогрессе — 29 December 2026</title>
     <style>
       :root{--bg:#f4f6fa;--panel:#fff;--ink:#172033;--muted:#5d687b;--line:#dce2ec;--accent:#3157c8;--ok:#14734b;--warn:#955800}
-      *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-      main{width:min(1050px,calc(100% - 30px));margin:25px auto 45px}nav{margin-bottom:12px}header,section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:13px}header{border-top:4px solid var(--accent)}
-      h1{font-size:29px;line-height:1.22;margin:0 0 8px}h2{font-size:20px;margin:0 0 9px}p,li{margin:6px 0}ul,ol{margin:6px 0;padding-left:23px}a{color:var(--accent)}.muted{color:var(--muted)}.lead{font-size:17px}.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin-bottom:8px}.done{color:var(--ok);background:#e8f6ef}.next{color:var(--warn);background:#fff4db}
-      .callout{border-left:4px solid var(--ok);background:#edf8f2;padding:11px 14px;margin-top:13px}.callout.next-step{border-left-color:var(--warn);background:#fff8e8}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.number{border:1px solid var(--line);border-radius:9px;padding:11px}.number strong{display:block;color:var(--accent);font-size:23px}.number span{color:var(--muted);font-size:12px}
-      table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:10px 8px}th{background:#f7f9fc}td:last-child{font-weight:600}.russian{border-top:3px solid var(--accent);padding-top:20px}footer{color:var(--muted);font-size:13px;padding:0 5px}
+      *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+      main{width:min(1100px,calc(100% - 30px));margin:25px auto 45px}nav{margin-bottom:12px}header,section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:13px}header{border-top:4px solid var(--accent)}
+      h1{font-size:29px;line-height:1.22;margin:0 0 8px}h2{font-size:21px;margin:0 0 10px}h3{font-size:18px;line-height:1.35;margin:0 0 8px}p,li{margin:6px 0}ul,ol{margin:6px 0;padding-left:23px}a{color:var(--accent)}.muted{color:var(--muted)}.lead{font-size:17px}.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin-bottom:8px}.done{color:var(--ok);background:#e8f6ef}
+      .callout{border-left:4px solid var(--ok);background:#edf8f2;padding:12px 15px;margin-top:13px}.callout.next-step{border-left-color:var(--warn);background:#fff8e8}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 18px}.number{border:1px solid var(--line);border-radius:9px;padding:11px}.number strong{display:block;color:var(--accent);font-size:23px}.number span{color:var(--muted);font-size:12px}
+      table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:10px 8px}th{background:#f7f9fc}td:last-child{font-weight:600}.topic{border-top:1px solid var(--line);padding:17px 0}.topic:first-of-type{border-top:0}.topic p{margin:5px 0}.label{font-weight:700;color:var(--accent)}.warning{color:var(--warn);font-weight:700}.russian{border-top:3px solid var(--accent);padding-top:20px}footer{color:var(--muted);font-size:13px;padding:0 5px}
       @media(max-width:700px){main{width:calc(100% - 16px);margin-top:10px}header,section{padding:16px}.numbers{grid-template-columns:1fr}h1{font-size:25px}table{display:block;overflow-x:auto}}
-      @media print{body{background:#fff;font-size:10.5pt}main{width:100%;margin:0}header,section{padding:12px 15px;margin-bottom:8px}.russian{break-before:page}section,tr{break-inside:avoid}nav{display:none}}
+      @media print{body{background:#fff;font-size:10.5pt}main{width:100%;margin:0}header,section{padding:12px 15px;margin-bottom:8px}.russian{break-before:page}section,.topic,tr{break-inside:avoid}nav{display:none}}
     </style>
   </head>
   <body>
@@ -24,60 +24,119 @@
         <header>
           <span class="badge done">Live and working; follow-up remains</span>
           <h1>Blookd: what changed since 25 November</h1>
-          <p class="muted">Project manager report · 29 December 2026 · Final daily update · English and Russian</p>
-          <p class="lead">The live system now has separate areas for reports, notifications, website operations and shared sign-in. Existing customer and professional profiles remain usable. Account recovery and rollback were tested without deleting business history.</p>
-          <div class="callout"><strong>Final update:</strong> all 17 fixes used by the live system are now part of the main development line, and the complete automated acceptance gate passed. All 24 unfinished professional records were reviewed without deleting any of them. Security component updates remain planned, not completed.</div>
+          <p class="muted">Project manager report · 29 December 2026 · Expanded plain-language edition</p>
+          <p class="lead">Blookd now has separate operating areas for reports, notifications, website traffic and shared sign-in. Existing customer and professional profiles remain usable. The update was designed so that users could continue working without re-registering or losing their history.</p>
+          <div class="callout"><strong>Main result:</strong> the shared sign-in service is live, existing accounts were connected without automatic merging, and all 17 follow-up fixes used by the live system are now included in the main development line. The complete automated acceptance gate passed. Human acceptance and security component updates remain.</div>
         </header>
 
         <section>
-          <h2>1. Before and after</h2>
+          <h2>1. Executive summary</h2>
+          <div class="numbers">
+            <div class="number"><strong>260</strong><span>accounts recorded by shared sign-in at the review point</span></div>
+            <div class="number"><strong>0</strong><span>open account-ownership conflicts at that review point</span></div>
+            <div class="number"><strong>0</strong><span>professional profiles deleted during the latest review</span></div>
+          </div>
           <table>
-            <thead><tr><th>Area</th><th>25 November</th><th>29 December</th><th>Business result</th></tr></thead>
+            <thead><tr><th>Area</th><th>Before</th><th>Now</th><th>Practical result</th></tr></thead>
             <tbody>
-              <tr><td>Live structure</td><td>One main service carried almost all work</td><td>Reports, notifications, website traffic and sign-in now have their own operating areas</td><td>Less interference and safer future changes</td></tr>
-              <tr><td>Sign-in and contact proof</td><td>Older sign-in paths had no shared account proof</td><td>Phone and email confirmation are independent; the shared sign-in service is live</td><td>Better account safety and one foundation for future products</td></tr>
-              <tr><td>Existing accounts</td><td>No reviewed migration had been completed</td><td>232 records were moved initially; 260 accounts were recorded at the review point. 56 unclear historical records remain separate</td><td>No automatic account merging and no unresolved ownership conflicts</td></tr>
-              <tr><td>Recovery and reversal</td><td>No live proof of a safe return</td><td>Account deletion, restoration, session cancellation and rollback were exercised</td><td>Lower risk of permanent user or business-data loss</td></tr>
-              <tr><td>Automated checks</td><td>528 check files and 294 supported actions loaded successfully</td><td>654 check files and 328 supported actions load successfully; the full acceptance gate is green</td><td>More behaviour is protected against accidental changes</td></tr>
-              <tr><td>Release consistency</td><td>Development and live fixes followed one line</td><td>17 live fixes that had diverged are returned to the main development line with their history preserved</td><td>The next release will not accidentally lose those fixes</td></tr>
-              <tr><td>External component safety</td><td>14 medium-priority warnings; none high</td><td>24 warnings, including 8 high-priority; each has a staged repair plan</td><td><strong>Still worse: updates must now be implemented carefully</strong></td></tr>
-              <tr><td>Rent</td><td>Separate product with a future integration plan</td><td>Still separate; its business data and users were not changed</td><td>No premature migration; the preparation guide is preserved</td></tr>
+              <tr><td>Live structure</td><td>One main service carried almost all work</td><td>Reports, notifications, website operations and sign-in have separate operating areas</td><td>Less interference and safer future changes</td></tr>
+              <tr><td>Sign-in and contact proof</td><td>There was no shared proof of account ownership across the old sign-in paths</td><td>Phone and email are proved separately; shared sign-in is live</td><td>Lower risk of entering or changing another person’s account</td></tr>
+              <tr><td>Existing accounts</td><td>No reviewed connection to shared sign-in had been completed</td><td>232 existing profiles initially received a reviewed link; 260 accounts were recorded at the review point</td><td>Existing users did not need to register again</td></tr>
+              <tr><td>Recovery and reversal</td><td>No complete live proof of safe account restoration</td><td>Deletion, restoration, session cancellation and service rollback were exercised</td><td>Lower risk of permanent user or business-data loss</td></tr>
+              <tr><td>Automated protection</td><td>528 check files and 294 application actions loaded successfully</td><td>654 check files and 328 application actions; the full automated gate passed</td><td>More existing behaviour is protected from accidental changes</td></tr>
+              <tr><td>Release consistency</td><td>Development and live fixes initially followed one line, then temporarily diverged</td><td>All 17 live follow-up fixes are back in development with their history preserved</td><td>The next release will not accidentally remove them</td></tr>
+              <tr><td>External component safety</td><td>14 medium-priority warnings; none high</td><td>24 warnings, including 8 high-priority; a staged repair plan exists</td><td><span class="warning">This area needs further work; warnings are not yet fixed</span></td></tr>
+              <tr><td>Rent</td><td>Separate product with a future integration plan</td><td>Still separate; its users and business data were not changed</td><td>No premature migration</td></tr>
             </tbody>
           </table>
         </section>
 
         <section>
-          <h2>2. What was delivered</h2>
-          <div class="numbers">
-            <div class="number"><strong>260</strong><span>accounts recorded by shared sign-in at the review point</span></div>
-            <div class="number"><strong>0</strong><span>open account-ownership conflicts</span></div>
-            <div class="number"><strong>0</strong><span>professional profiles deleted during this review</span></div>
-          </div>
-          <ul>
-            <li>Reports, notifications and website work run alongside the main business system without changing existing user journeys.</li>
-            <li>New registration checks phone proof before creating an account. Email proof remains independent.</li>
-            <li>Wrong passwords, reused codes and contact conflicts are rejected without selecting another person’s account.</li>
-            <li>Existing mobile and website sessions remain compatible; returning to the previous working configuration was tested.</li>
-            <li>All 17 live follow-up fixes are back in development after a complete successful automated gate.</li>
-            <li>Of 24 unfinished professional records, two active records with signs of real use are explicitly protected, 15 inactive records retain their history, and seven await owner confirmation.</li>
-            <li>Every future test account must have an owner and a registered test-run reference before cleanup is allowed.</li>
-            <li>Live backups and a server recovery image were created before the first shared sign-in release.</li>
-          </ul>
+          <h2>2. What each improvement means</h2>
+
+          <article class="topic">
+            <h3>2.1. Separate operating areas</h3>
+            <p><span class="label">What was missing:</span> the main application handled business requests together with reports, notifications and website operations. A fault or heavy task in one area could affect the others.</p>
+            <p><span class="label">What works now:</span> reports, notifications, website operations and shared sign-in run in their own operating areas alongside the main business system. They can be checked and restored separately.</p>
+            <p><span class="label">What users notice:</span> no new action is required from users. The benefit is lower interference and safer future development, not a changed interface.</p>
+          </article>
+
+          <article class="topic">
+            <h3>2.2. Shared sign-in and independent phone/email confirmation</h3>
+            <p><span class="label">What was missing:</span> older registration paths did not provide one shared account registry. Proof of one contact could not always be clearly distinguished from proof of another.</p>
+            <p><span class="label">What “independent” means:</span> a code received by SMS proves only ownership of the phone. It does not mark email as confirmed. A link or code received by email proves only the email and does not confirm the phone. Codes are tied to their purpose, so a registration code cannot be reused as a password-recovery or contact-change code.</p>
+            <p><span class="label">What works now:</span> a new account cannot complete registration without phone confirmation. Email can be confirmed later and does not block basic use. Changing a phone removes only phone confirmation; changing an email removes only email confirmation. The other confirmed contact remains valid.</p>
+            <p><span class="label">Shared sign-in means:</span> Blookd has one service that decides which account is being accessed. It does not select an account merely because another profile has the same email. Social sign-in is linked to the correct provider identity rather than to an email alone.</p>
+            <p><span class="label">Business result:</span> fewer opportunities for account confusion or takeover. The same foundation can later serve Rent without rebuilding sign-in.</p>
+          </article>
+
+          <article class="topic">
+            <h3>2.3. Existing accounts and the numbers 232, 260 and 56</h3>
+            <p><span class="label">What was missing:</span> there was no reviewed connection between existing Blookd profiles and the new shared sign-in registry.</p>
+            <p><span class="label">What was done:</span> 232 existing profiles initially received a checked link to shared sign-in. Their business profiles were not rewritten or merged with other people. At the later review point, 260 accounts were recorded; this number also reflects later registrations and test activity, so it is not expected to remain fixed.</p>
+            <p><span class="label">What the 56 records mean:</span> some historical records did not contain enough reliable evidence for automatic linking. They were deliberately excluded and left separate for review. They were not silently assigned to another account.</p>
+            <p><span class="label">What zero open conflicts means:</span> at the review point there were no unresolved ownership conflicts in the shared registry. It does not mean that every old data-quality question has disappeared; excluded historical records remain documented.</p>
+          </article>
+
+          <article class="topic">
+            <h3>2.4. Deletion, restoration, session cancellation and rollback</h3>
+            <p><span class="label">Account deletion:</span> the account is disabled through a supported soft-deletion process rather than physically erased together with its business history. This protects bookings, payments and audit evidence.</p>
+            <p><span class="label">Account restoration:</span> an eligible deleted account can be restored after proving ownership, within the agreed restoration window. Restoration does not silently revive every old login.</p>
+            <p><span class="label">Session cancellation:</span> existing signed-in devices lose access when the account is deleted, disabled or its credentials are reset. An old phone left signed in should not continue acting on behalf of the user.</p>
+            <p><span class="label">Service rollback:</span> this is different from restoring a user account. If a newly released backend version fails, operators can return the service to the previous working version without deleting the newly stored account evidence or business history.</p>
+            <p><span class="label">What was missing before:</span> there was no complete live proof covering all these paths together. They have now been exercised; final human acceptance on the mobile interfaces remains a separate check.</p>
+          </article>
+
+          <article class="topic">
+            <h3>2.5. Automated checks and 17 returned fixes</h3>
+            <p><span class="label">Before:</span> 528 automated check files existed, and 294 application actions loaded successfully in the earlier measurement.</p>
+            <p><span class="label">Now:</span> 654 check files cover more behaviour, and 328 application actions load successfully. The complete automated acceptance gate passed after the latest fixes. These numbers show broader protection, but they do not replace a person checking real devices, messages and payments.</p>
+            <p><span class="label">The release-history issue:</span> 17 fixes had been applied to the live system but were temporarily absent from the main development line. A future release built from that older line could have accidentally removed them.</p>
+            <p><span class="label">Now:</span> all 17 fixes are included in development with their original history. The next release starts from the same fixes that are already live.</p>
+          </article>
+
+          <article class="topic">
+            <h3>2.6. The 24 unfinished professional profiles</h3>
+            <p><span class="label">What “unfinished” means:</span> the professional did not complete every onboarding field. It does not automatically mean a broken account, a fake person or a record that should be deleted.</p>
+            <p><span class="label">What these records contain:</span> all 24 have basic contact and name data and one old mobile session. They have no services, products or appointments. That is enough to justify a review, but not enough to prove that they are test accounts.</p>
+            <p><span class="label">Current breakdown:</span> nine are active and 15 were already deleted. Two active records have signs of real use and are explicitly protected. Seven active password-based records have no shared-sign-in link or business activity and need their test owner to confirm their origin. Two of the already deleted records have location history; all deleted records retain their history.</p>
+            <p><span class="label">What was done:</span> every record was classified, available sign-up evidence was compared, and no profile was deleted or changed.</p>
+            <p><span class="label">What is needed to close the item:</span> for each of the seven uncertain records, the QA owner must identify who created it and which test run it belonged to. A confirmed test account may be softly deleted through the supported application flow. If ownership cannot be proved, the safe decision is to leave the record unchanged. Closing this item does not require deleting all 24.</p>
+            <p><span class="label">Prevention:</span> every future test account must have an owner, test-run reference and cleanup record before removal is permitted.</p>
+          </article>
+
+          <article class="topic">
+            <h3>2.7. External component warnings</h3>
+            <p><span class="label">What these warnings are:</span> the application uses third-party software components. Their maintainers have published 24 affected-component records: eight high-priority, 15 medium-priority and one low-priority.</p>
+            <p><span class="label">What they do not mean:</span> this is not evidence of 24 attacks or of customer data being stolen. No active exploitation was found during this review.</p>
+            <p><span class="label">Why they matter:</span> the most practical current concern is continuity of real-time functions such as chat. Other warnings affect database connections, web requests, report generation, push notifications and older encryption under specific conditions.</p>
+            <p><span class="label">Current status:</span> every warning has been analysed and given a repair order. No component-remediation release has been performed yet. Updates must be introduced in small stages because an automatic upgrade could break working sign-in, reports or notifications.</p>
+          </article>
+
+          <article class="topic">
+            <h3>2.8. Rent preparation</h3>
+            <p><span class="label">Before:</span> Rent was a separate product with a plan to use shared sign-in later.</p>
+            <p><span class="label">Now:</span> it remains separate. No Rent users or business records were migrated. The knowledge needed for a future connection is preserved.</p>
+            <p><span class="label">Why this is intentional:</span> connecting Rent too early would add a second product’s account and data risks before Blookd acceptance and maintenance work is complete.</p>
+          </article>
         </section>
 
         <section>
           <h2>3. What is not finished</h2>
           <table>
-            <thead><tr><th>Remaining item</th><th>Current fact</th><th>Why it matters</th></tr></thead>
+            <thead><tr><th>Remaining item</th><th>What is still missing</th><th>How it can be closed</th></tr></thead>
             <tbody>
-              <tr><td>Final phone, email and social acceptance</td><td>Provider connections work, but a new complete human QA run is still required</td><td>Users need proof that messages arrive and every screen completes correctly</td></tr>
-              <tr><td>Customer mobile regression</td><td>The earlier missing-session fix is present in the live system; the interface must be retested</td><td>The old failure is not considered closed until the application opens the home screen</td></tr>
-              <tr><td>Live payment acceptance</td><td>No approved real card and recipient were provided for a final charge/refund test</td><td>Real payment completion remains unconfirmed; no fake payment data should be used</td></tr>
-              <tr><td>Component updates</td><td>All 24 warnings are analysed and prioritised, but no remediation update has been released</td><td>Realtime availability is the first practical concern; repairs must not break sign-in, reports or notifications</td></tr>
-              <tr><td>Seven unfinished professional records</td><td>They appear to need test-owner review, but their origin is not proven</td><td>No cleanup is permitted until the owner confirms each test run</td></tr>
-              <tr><td>Automatic registration repair</td><td>The background repair check is currently disabled</td><td>The owner must decide whether and when to enable it, with monitoring</td></tr>
-              <tr><td>Performance evidence</td><td>There is no fresh, complete response-time baseline under real load</td><td>Future growth needs measurable capacity, not assumptions</td></tr>
-              <tr><td>Special recovery and administration</td><td>Lost-contact recovery, retention rules and privileged-access strengthening remain separate work</td><td>These require product, legal and security decisions</td></tr>
+              <tr><td>Phone, email and social acceptance</td><td>The provider connections work, but a new complete human run must prove that real messages arrive and every mobile screen finishes correctly</td><td>Run the controlled checklist on supported mobile builds with test-owned phone numbers, inboxes and social accounts</td></tr>
+              <tr><td>Customer mobile regression</td><td>The earlier missing-session fix is live, but the application’s return to the home screen has not received a new signed human result</td><td>Repeat registration and login in the application and confirm the home screen opens with a working session</td></tr>
+              <tr><td>Live payment acceptance</td><td>No authorised real card and approved recipient were supplied for a final payment and refund</td><td>Perform one minimum authorised charge and refund, then confirm both sides see the same result. No test card should be used in live mode</td></tr>
+              <tr><td>Seven uncertain professional profiles</td><td>Their creator and test run are not proven</td><td>The QA owner identifies each record; confirmed test accounts may be softly deleted, all others remain unchanged</td></tr>
+              <tr><td>Component updates</td><td>The 24 warnings are analysed but not yet fixed</td><td>Implement the staged plan, beginning with real-time availability, and verify each stage before release</td></tr>
+              <tr><td>Automatic registration repair</td><td>The background check that detects interrupted or mismatched registrations is disabled</td><td>The owner decides whether to enable it after reviewing monitoring and recovery behaviour. It must not automatically merge or delete accounts</td></tr>
+              <tr><td>Performance evidence</td><td>There is no fresh measurement of normal and peak response times under real usage</td><td>Measure typical and busy periods and verify that alerts reach the responsible person</td></tr>
+              <tr><td>Lost-contact recovery</td><td>A user who loses both phone and email still needs a safe support process that cannot be used to take over an account</td><td>Product and security owners approve the evidence and support procedure</td></tr>
+              <tr><td>Data retention and legal rules</td><td>The final policy for how long deleted-account evidence and business history must be retained is not closed</td><td>Product and legal owners approve retention periods and deletion exceptions</td></tr>
+              <tr><td>Customer/professional account linking</td><td>A person may legitimately be both a customer and a professional, but matching contact details alone do not prove that two records belong to the same person</td><td>Allow linking only after a fresh proof of ownership of both records; never merge automatically</td></tr>
+              <tr><td>Privileged administration</td><td>Stronger administrator sign-in and clearer role restrictions remain separate security work</td><td>Add the approved additional administrator proof and role checks without changing ordinary user accounts</td></tr>
             </tbody>
           </table>
         </section>
@@ -85,14 +144,15 @@
         <section>
           <h2>4. Recommended order</h2>
           <ol>
-            <li><strong>Repeat the customer mobile journey</strong> and finish real phone, email and social sign-in checks with controlled test accounts.</li>
-            <li><strong>Complete one approved live payment and refund check</strong>, only with an authorised card and recipient.</li>
-            <li><strong>Implement component updates in small stages</strong>: realtime availability first, then database and web connections, reports, push notifications and older encryption separately.</li>
-            <li><strong>Confirm the owner of each of the seven remaining records</strong>; keep every active profile unchanged until then.</li>
-            <li><strong>Review the disabled repair check</strong>, measure normal and peak response times, and confirm that alerts reach the responsible owner.</li>
-            <li><strong>Only then separate shared sign-in into its own repository</strong> and start the Rent connection as a small, reversible project.</li>
+            <li><strong>Finish human mobile acceptance:</strong> customer login, phone and email confirmation, social sign-in and account restoration.</li>
+            <li><strong>Complete one authorised live payment and refund</strong> with an approved card and recipient.</li>
+            <li><strong>Resolve the seven uncertain profiles</strong> through their QA owners; leave active profiles unchanged until their origin is known.</li>
+            <li><strong>Implement component updates in stages:</strong> real-time availability first, then database/web connections, reports, push notifications and older encryption separately.</li>
+            <li><strong>Review the disabled registration-repair check</strong>, measure response times and confirm alert delivery.</li>
+            <li><strong>Approve the remaining recovery, retention, account-linking and administrator policies</strong> with the responsible product, legal and security owners.</li>
+            <li><strong>Only then separate shared sign-in into its own repository</strong> and begin the Rent connection as a small, reversible project.</li>
           </ol>
-          <div class="callout next-step"><strong>Recommendation:</strong> do not start a broad Rent migration, remove older sign-in paths or remove professional records yet. First close acceptance and component-security work while preserving the now-aligned release history.</div>
+          <div class="callout next-step"><strong>Recommendation:</strong> do not begin a broad Rent migration, remove older sign-in paths or delete professional records yet. First finish real-user acceptance and component-security work while preserving the aligned release history and existing business data.</div>
         </section>
       </div>
 
@@ -100,60 +160,119 @@
         <header>
           <span class="badge done">Работает на реальных пользователях; остались проверки</span>
           <h1>Blookd: что изменилось с 25 ноября</h1>
-          <p class="muted">Отчёт для проектного менеджера · 29 декабря 2026 · Финальное обновление дня · Русская версия</p>
-          <p class="lead">В рабочей системе теперь раздельно функционируют отчёты, уведомления, операции сайта и единый вход. Существующие профили клиентов и профессионалов продолжают работать. Восстановление аккаунта и возврат к прежней версии проверены без удаления бизнес-истории.</p>
-          <div class="callout"><strong>Итоговое обновление:</strong> все 17 исправлений из рабочей системы возвращены в основную линию разработки, полная автоматическая приёмка прошла успешно. Все 24 незавершённых профиля профессионалов разобраны без удаления. Обновления компонентов безопасности пока запланированы, но не выполнены.</div>
+          <p class="muted">Отчёт для проектного менеджера · 29 декабря 2026 · Расширенная версия простым языком</p>
+          <p class="lead">В Blookd теперь раздельно работают отчёты, уведомления, операции сайта и единый вход. Существующие профили клиентов и профессионалов продолжают работать. Переход выполнялся так, чтобы пользователям не пришлось регистрироваться заново и чтобы они не потеряли свою историю.</p>
+          <div class="callout"><strong>Главный результат:</strong> единый вход работает на реальных пользователях, существующие аккаунты подключены без автоматического объединения, а все 17 последующих исправлений возвращены в основную линию разработки. Полная автоматическая приёмка прошла. Остались проверки человеком и обновления компонентов безопасности.</div>
         </header>
 
         <section>
-          <h2>1. Было — стало</h2>
+          <h2>1. Краткий итог</h2>
+          <div class="numbers">
+            <div class="number"><strong>260</strong><span>аккаунтов учтено в едином входе на момент сверки</span></div>
+            <div class="number"><strong>0</strong><span>неразрешённых споров о владельце аккаунта на момент сверки</span></div>
+            <div class="number"><strong>0</strong><span>профилей профессионалов удалено при последнем разборе</span></div>
+          </div>
           <table>
-            <thead><tr><th>Область</th><th>25 ноября</th><th>29 декабря</th><th>Результат для бизнеса</th></tr></thead>
+            <thead><tr><th>Область</th><th>Что было</th><th>Что стало</th><th>Практический результат</th></tr></thead>
             <tbody>
-              <tr><td>Структура рабочей системы</td><td>Один основной сервис выполнял почти всю работу</td><td>Отчёты, уведомления, сайт и вход работают в отдельных областях</td><td>Меньше взаимного влияния и безопаснее дальнейшие изменения</td></tr>
-              <tr><td>Вход и подтверждение контактов</td><td>Не было общего доказательства владения аккаунтом</td><td>Телефон и email подтверждаются независимо; единый вход работает</td><td>Выше безопасность и одна основа для будущих продуктов</td></tr>
-              <tr><td>Существующие аккаунты</td><td>Не было проверенного переноса</td><td>Первоначально перенесено 232 записи; на момент сверки учтено 260 аккаунтов. 56 неясных исторических записей оставлены раздельно</td><td>Нет автоматического объединения и неразрешённых споров о владельце</td></tr>
-              <tr><td>Восстановление и откат</td><td>Не было доказательства безопасного возврата</td><td>Удаление, восстановление, отмена сессий и откат проверены</td><td>Ниже риск необратимой потери пользователя или бизнес-данных</td></tr>
-              <tr><td>Автоматические проверки</td><td>528 файлов проверок и 294 успешно загруженных действия</td><td>654 файла проверок и 328 успешно загруженных действий; полная автоматическая приёмка прошла</td><td>Больше поведения защищено от случайных изменений</td></tr>
-              <tr><td>Единство выпусков</td><td>Разработка и рабочие исправления велись в одной линии</td><td>17 разошедшихся рабочих исправлений возвращены в основную разработку с сохранением истории</td><td>Следующий выпуск не потеряет эти исправления</td></tr>
-              <tr><td>Безопасность внешних компонентов</td><td>14 средних предупреждений; высоких не было</td><td>24 предупреждения, включая 8 высокоприоритетных; для каждого подготовлен поэтапный план</td><td><strong>Ухудшение сохраняется: теперь нужно аккуратно внедрить обновления</strong></td></tr>
-              <tr><td>Rent</td><td>Отдельный продукт с планом будущей интеграции</td><td>Остаётся отдельным; его данные и пользователи не менялись</td><td>Нет преждевременной миграции; база знаний сохранена</td></tr>
+              <tr><td>Структура системы</td><td>Один основной сервис выполнял почти всю работу</td><td>Отчёты, уведомления, сайт и вход имеют отдельные рабочие области</td><td>Меньше взаимного влияния и безопаснее дальнейшие изменения</td></tr>
+              <tr><td>Вход и подтверждение контактов</td><td>Не было общего доказательства владения аккаунтом для старых способов входа</td><td>Телефон и email подтверждаются раздельно; единый вход работает</td><td>Ниже риск входа или изменения чужого аккаунта</td></tr>
+              <tr><td>Существующие аккаунты</td><td>Не было проверенного подключения к единому входу</td><td>Первоначально 232 профиля получили проверенную связь; на момент сверки учтено 260 аккаунтов</td><td>Пользователям не пришлось регистрироваться заново</td></tr>
+              <tr><td>Восстановление и откат</td><td>Не было полного доказательства безопасного восстановления</td><td>Проверены удаление, восстановление, отмена сессий и возврат сервиса к прежней версии</td><td>Ниже риск необратимой потери пользователя или бизнес-данных</td></tr>
+              <tr><td>Автоматическая защита</td><td>528 файлов проверок и 294 успешно загруженных действия</td><td>654 файла проверок и 328 действий; полная автоматическая приёмка прошла</td><td>Больше существующего поведения защищено от случайных изменений</td></tr>
+              <tr><td>Единство выпусков</td><td>Разработка и рабочие исправления сначала велись вместе, затем временно разошлись</td><td>Все 17 рабочих исправлений возвращены в разработку с сохранением истории</td><td>Следующий выпуск не удалит их случайно</td></tr>
+              <tr><td>Безопасность внешних компонентов</td><td>14 средних предупреждений; высоких не было</td><td>24 предупреждения, включая 8 высокоприоритетных; подготовлен поэтапный план</td><td><span class="warning">Работа ещё нужна: предупреждения пока не устранены</span></td></tr>
+              <tr><td>Rent</td><td>Отдельный продукт с планом будущей интеграции</td><td>Остаётся отдельным; его пользователи и бизнес-данные не менялись</td><td>Нет преждевременной миграции</td></tr>
             </tbody>
           </table>
         </section>
 
         <section>
-          <h2>2. Что сделано</h2>
-          <div class="numbers">
-            <div class="number"><strong>260</strong><span>аккаунтов учтено в едином входе на момент сверки</span></div>
-            <div class="number"><strong>0</strong><span>неразрешённых споров о владельце аккаунта</span></div>
-            <div class="number"><strong>0</strong><span>профилей профессионалов удалено при разборе</span></div>
-          </div>
-          <ul>
-            <li>Отчёты, уведомления и работа сайта функционируют рядом с основной системой без изменения привычных пользовательских сценариев.</li>
-            <li>Новая регистрация требует подтверждения телефона до создания аккаунта. Email подтверждается отдельно.</li>
-            <li>Неверный пароль, повторный код и занятый контакт отклоняются без выбора чужого аккаунта.</li>
-            <li>Сохранены существующие сессии приложений и сайта; возврат к прежней рабочей конфигурации проверен.</li>
-            <li>Все 17 рабочих последующих исправлений возвращены в разработку после полной успешной автоматической приёмки.</li>
-            <li>Из 24 незавершённых профилей два активных с признаками реального использования явно защищены, история 15 неактивных сохранена, а семь ждут подтверждения владельца.</li>
-            <li>Каждый будущий тестовый аккаунт должен иметь владельца и зарегистрированный номер прогона до любой очистки.</li>
-            <li>До первого выпуска единого входа были созданы резервная копия базы и образ восстановления сервера.</li>
-          </ul>
+          <h2>2. Что означает каждое улучшение</h2>
+
+          <article class="topic">
+            <h3>2.1. Отдельные рабочие области</h3>
+            <p><span class="label">Чего не было:</span> основное приложение одновременно обрабатывало бизнес-операции, отчёты, уведомления и работу сайта. Сбой или тяжёлая задача в одной области могла мешать остальным.</p>
+            <p><span class="label">Что работает сейчас:</span> отчёты, уведомления, операции сайта и единый вход работают в собственных областях рядом с основной бизнес-системой. Их можно проверять и восстанавливать раздельно.</p>
+            <p><span class="label">Что замечают пользователи:</span> от них не требуется никаких новых действий. Польза — меньше взаимного влияния и безопаснее дальнейшая разработка, а не изменение интерфейса.</p>
+          </article>
+
+          <article class="topic">
+            <h3>2.2. Единый вход и независимое подтверждение телефона/email</h3>
+            <p><span class="label">Чего не было:</span> старые способы регистрации не использовали единый реестр владельцев аккаунтов. Подтверждение одного контакта не всегда можно было явно отличить от подтверждения другого.</p>
+            <p><span class="label">Что значит «независимо»:</span> код из SMS подтверждает только владение телефоном и не отмечает email как подтверждённый. Ссылка или код из письма подтверждают только email и не подтверждают телефон. Код привязан к своей задаче: код регистрации нельзя использовать для восстановления пароля или смены контакта.</p>
+            <p><span class="label">Что работает сейчас:</span> новая регистрация не завершается без подтверждения телефона. Email можно подтвердить позже, и это не мешает базовой работе. При смене телефона сбрасывается только подтверждение телефона, при смене email — только подтверждение email. Второй подтверждённый контакт сохраняется.</p>
+            <p><span class="label">Что значит «единый вход»:</span> один сервис определяет, к какому аккаунту выполняется вход. Он не выбирает аккаунт только потому, что у другого профиля совпал email. Вход через Google или Apple связывается с конкретной внешней учётной записью, а не только с адресом почты.</p>
+            <p><span class="label">Польза для бизнеса:</span> меньше возможностей перепутать или захватить аккаунт. Та же основа позже сможет обслуживать Rent без повторной разработки входа.</p>
+          </article>
+
+          <article class="topic">
+            <h3>2.3. Существующие аккаунты и цифры 232, 260 и 56</h3>
+            <p><span class="label">Чего не было:</span> существующие профили Blookd не имели проверенной связи с новым единым реестром входа.</p>
+            <p><span class="label">Что сделано:</span> первоначально 232 существующих профиля получили проверенную связь с единым входом. Их бизнес-профили не перезаписывались и не объединялись с чужими. На более позднюю проверку было учтено 260 аккаунтов; на это число повлияли новые регистрации и тестирование, поэтому оно не является неизменным.</p>
+            <p><span class="label">Что означают 56 записей:</span> в части исторических данных было недостаточно надёжных доказательств для автоматической связи. Их сознательно исключили и оставили раздельно для разбора. Их не присвоили другому аккаунту без подтверждения.</p>
+            <p><span class="label">Что означает ноль открытых конфликтов:</span> на момент сверки в едином реестре не было неразрешённых споров о владельце. Это не значит, что исчезли все вопросы к старым данным: исключённые записи остаются задокументированными.</p>
+          </article>
+
+          <article class="topic">
+            <h3>2.4. Удаление, восстановление, отмена сессий и откат</h3>
+            <p><span class="label">Удаление аккаунта:</span> аккаунт отключается штатным мягким удалением, а не стирается физически вместе с бизнес-историей. Так сохраняются заказы, платежи и доказательства операций.</p>
+            <p><span class="label">Восстановление аккаунта:</span> подходящий удалённый аккаунт можно восстановить после доказательства владения в пределах согласованного срока. При этом старые входы на устройствах не оживают автоматически.</p>
+            <p><span class="label">Отмена сессий:</span> после удаления, блокировки аккаунта или сброса данных входа ранее подключённые устройства теряют доступ. Старый телефон с сохранённым входом не должен продолжать действовать от имени пользователя.</p>
+            <p><span class="label">Откат сервиса:</span> это не восстановление аккаунта пользователя. Если новая версия серверной части работает неправильно, ответственные могут вернуть предыдущую рабочую версию без удаления новых доказательств аккаунтов и бизнес-истории.</p>
+            <p><span class="label">Чего не было раньше:</span> не было единой проверки всех этих путей вместе. Сейчас они проверены; окончательная приёмка экранов мобильных приложений человеком остаётся отдельной задачей.</p>
+          </article>
+
+          <article class="topic">
+            <h3>2.5. Автоматические проверки и 17 возвращённых исправлений</h3>
+            <p><span class="label">Было:</span> существовало 528 файлов автоматических проверок, а в прежнем измерении успешно загружалось 294 действия приложения.</p>
+            <p><span class="label">Стало:</span> 654 файла проверок защищают больше поведения, успешно загружаются 328 действий. Полная автоматическая приёмка после последних исправлений прошла. Эти цифры показывают более широкую защиту, но не заменяют проверку человеком реальных устройств, сообщений и платежей.</p>
+            <p><span class="label">В чём была проблема выпусков:</span> 17 исправлений применили к рабочей системе, но временно не перенесли в основную линию разработки. Следующий выпуск из старой линии мог случайно удалить эти исправления.</p>
+            <p><span class="label">Сейчас:</span> все 17 исправлений включены в разработку с исходной историей. Следующий выпуск начинается с тех же исправлений, которые уже работают у пользователей.</p>
+          </article>
+
+          <article class="topic">
+            <h3>2.6. Двадцать четыре незавершённых профиля профессионалов</h3>
+            <p><span class="label">Что значит «незавершённый»:</span> профессионал заполнил не все поля начальной настройки. Это не означает автоматически сломанный аккаунт, несуществующего человека или запись, которую нужно удалить.</p>
+            <p><span class="label">Что содержат эти записи:</span> у всех 24 есть основные контактные данные, имя и одна старая мобильная сессия. У них нет услуг, товаров и записей клиентов. Этого достаточно для проверки, но недостаточно для доказательства, что аккаунт тестовый.</p>
+            <p><span class="label">Текущий состав:</span> девять активны, 15 уже удалены. Два активных имеют признаки реального использования и явно защищены. Семь активных профилей с паролем не имеют связи с единым входом и бизнес-активности; их владелец в QA должен подтвердить происхождение. Два уже удалённых имеют историю по локациям; история всех удалённых сохраняется.</p>
+            <p><span class="label">Что сделано:</span> каждая запись классифицирована, доступные доказательства регистрации сопоставлены, ни один профиль не удалён и не изменён.</p>
+            <p><span class="label">Что нужно для закрытия:</span> по каждой из семи неясных записей QA-владелец должен указать, кто её создал и к какому тестовому прогону она относится. Подтверждённый тестовый аккаунт можно мягко удалить штатным сценарием приложения. Если владение не доказано, безопасное решение — оставить запись без изменений. Закрытие пункта не требует удаления всех 24.</p>
+            <p><span class="label">Предотвращение повторения:</span> у каждого будущего тестового аккаунта до удаления должны быть владелец, номер тестового прогона и запись об очистке.</p>
+          </article>
+
+          <article class="topic">
+            <h3>2.7. Предупреждения внешних компонентов</h3>
+            <p><span class="label">Что это за предупреждения:</span> приложение использует сторонние программные компоненты. Их разработчики опубликовали 24 записи о затронутых компонентах: восемь высокоприоритетных, 15 средних и одну низкоприоритетную.</p>
+            <p><span class="label">Чего это не означает:</span> это не доказательство 24 атак или кражи данных клиентов. При разборе не найдено доказательств активного использования уязвимостей.</p>
+            <p><span class="label">Почему это важно:</span> главный практический риск сейчас — непрерывность realtime-функций, например чата. Другие предупреждения при определённых условиях затрагивают соединение с базой, веб-запросы, создание отчётов, push-уведомления и старое шифрование.</p>
+            <p><span class="label">Текущий статус:</span> каждое предупреждение проанализировано, порядок исправления определён. Обновление компонентов ещё не выпускалось. Внедрять его нужно небольшими этапами, потому что автоматическое обновление может нарушить работающий вход, отчёты или уведомления.</p>
+          </article>
+
+          <article class="topic">
+            <h3>2.8. Подготовка Rent</h3>
+            <p><span class="label">Было:</span> Rent являлся отдельным продуктом с планом будущего подключения к единому входу.</p>
+            <p><span class="label">Стало:</span> он остаётся отдельным. Пользователи и бизнес-записи Rent не переносились. Знания, необходимые для будущего подключения, сохранены.</p>
+            <p><span class="label">Почему это сделано намеренно:</span> преждевременное подключение Rent добавило бы риски аккаунтов и данных второго продукта до завершения приёмки и обслуживания Blookd.</p>
+          </article>
         </section>
 
         <section>
           <h2>3. Что ещё не завершено</h2>
           <table>
-            <thead><tr><th>Остаток</th><th>Факт</th><th>Почему это важно</th></tr></thead>
+            <thead><tr><th>Оставшаяся задача</th><th>Чего именно не хватает</th><th>Как закрыть</th></tr></thead>
             <tbody>
-              <tr><td>Финальная проверка телефона, email и социального входа</td><td>Подключения к провайдерам работают, но нужен новый полный QA-прогон человеком</td><td>Нужно доказать получение сообщений и корректное завершение каждого экрана</td></tr>
-              <tr><td>Повторная проверка мобильного клиента</td><td>Исправление отсутствующей сессии уже находится в рабочей системе; интерфейс нужно проверить повторно</td><td>Старый дефект не считается закрытым, пока приложение не открывает главный экран</td></tr>
-              <tr><td>Проверка реальной оплаты</td><td>Не предоставлены разрешённые карта и получатель для финальной оплаты и возврата</td><td>Реальная оплата пока не подтверждена; нельзя использовать вымышленные платёжные данные</td></tr>
-              <tr><td>Обновления компонентов</td><td>Все 24 предупреждения проанализированы и расставлены по приоритету, но исправления ещё не выпущены</td><td>Сначала важна устойчивость realtime-работы; нельзя сломать вход, отчёты и уведомления</td></tr>
-              <tr><td>Семь незавершённых профилей профессионалов</td><td>Они требуют проверки владельцем тестирования, но их происхождение не доказано</td><td>Очистка запрещена, пока владелец не подтвердит каждый тестовый прогон</td></tr>
-              <tr><td>Автоматическое восстановление регистраций</td><td>Фоновая проверка сейчас отключена</td><td>Владелец должен решить, когда включить её и как наблюдать результат</td></tr>
-              <tr><td>Доказательства производительности</td><td>Нет свежего полного замера времени ответа под реальной нагрузкой</td><td>Для роста нужны измеримые показатели, а не предположения</td></tr>
-              <tr><td>Специальное восстановление и администрирование</td><td>Восстановление при потере контактов, сроки хранения и усиление привилегированного доступа остаются отдельными задачами</td><td>Нужны решения продукта, юриста и специалиста по безопасности</td></tr>
+              <tr><td>Приёмка телефона, email и социального входа</td><td>Подключения к провайдерам работают, но новый полный прогон человеком должен доказать доставку реальных сообщений и правильное завершение каждого мобильного экрана</td><td>Выполнить контролируемый чек-лист на поддерживаемых сборках с телефонами, почтой и социальными аккаунтами, принадлежащими QA</td></tr>
+              <tr><td>Повторная проверка мобильного клиента</td><td>Исправление отсутствующей сессии уже работает, но возврат приложения на главный экран ещё не получил нового подписанного результата человека</td><td>Повторить регистрацию и вход в приложении, подтвердить открытие главного экрана и рабочую сессию</td></tr>
+              <tr><td>Проверка реальной оплаты</td><td>Не предоставлены разрешённая настоящая карта и одобренный получатель для финальной оплаты и возврата</td><td>Выполнить одну минимальную разрешённую оплату и возврат, затем подтвердить одинаковый результат у обеих сторон. Тестовую карту в live-режиме не использовать</td></tr>
+              <tr><td>Семь неясных профилей профессионалов</td><td>Не доказаны их создатель и тестовый прогон</td><td>QA-владелец идентифицирует каждую запись; подтверждённые тестовые можно мягко удалить, остальные остаются без изменений</td></tr>
+              <tr><td>Обновления компонентов</td><td>24 предупреждения проанализированы, но пока не устранены</td><td>Выполнить поэтапный план, начиная с устойчивости realtime-работы, и проверять каждый этап до выпуска</td></tr>
+              <tr><td>Автоматическое восстановление регистраций</td><td>Фоновая проверка, обнаруживающая прерванные или несовпадающие регистрации, отключена</td><td>Владелец решает, включать ли её после проверки мониторинга и восстановления. Она не должна автоматически объединять или удалять аккаунты</td></tr>
+              <tr><td>Доказательства производительности</td><td>Нет свежего измерения времени ответа в обычные и пиковые периоды реального использования</td><td>Измерить обычные и загруженные периоды, проверить доставку оповещений ответственному человеку</td></tr>
+              <tr><td>Восстановление при потере контактов</td><td>Пользователю, потерявшему и телефон, и email, нужен безопасный процесс поддержки, который нельзя использовать для захвата аккаунта</td><td>Владельцы продукта и безопасности утверждают доказательства и процедуру поддержки</td></tr>
+              <tr><td>Сроки хранения и юридические правила</td><td>Не закрыта окончательная политика сроков хранения доказательств удалённых аккаунтов и бизнес-истории</td><td>Владельцы продукта и юрист утверждают сроки хранения и исключения для удаления</td></tr>
+              <tr><td>Связь аккаунтов клиента и профессионала</td><td>Один человек может быть клиентом и профессионалом, но совпадение контактов само по себе не доказывает общего владельца</td><td>Разрешать связь только после нового доказательства владения обеими записями; никогда не объединять автоматически</td></tr>
+              <tr><td>Привилегированное администрирование</td><td>Усиление входа администраторов и более явные ограничения ролей остаются отдельной задачей безопасности</td><td>Добавить утверждённое дополнительное доказательство администратора и проверки ролей без изменения обычных аккаунтов</td></tr>
             </tbody>
           </table>
         </section>
@@ -161,19 +280,20 @@
         <section>
           <h2>4. Рекомендованный порядок</h2>
           <ol>
-            <li><strong>Повторить путь мобильного клиента</strong> и завершить реальные проверки телефона, email и социального входа на контролируемых аккаунтах.</li>
-            <li><strong>Выполнить одну разрешённую реальную оплату и возврат</strong>, только с санкционированной картой и получателем.</li>
-            <li><strong>Внедрять обновления компонентов небольшими этапами</strong>: сначала устойчивость realtime-работы, затем база и веб-соединения, отчёты, уведомления и отдельно старое шифрование.</li>
-            <li><strong>Подтвердить владельца каждой из семи оставшихся записей</strong>; до этого не менять ни один активный профиль.</li>
-            <li><strong>Решить судьбу отключённой фоновой проверки</strong>, измерить обычное и пиковое время ответа и подтвердить доставку оповещений ответственному.</li>
+            <li><strong>Завершить приёмку мобильных приложений человеком:</strong> вход клиента, подтверждение телефона и email, социальный вход и восстановление аккаунта.</li>
+            <li><strong>Выполнить одну разрешённую реальную оплату и возврат</strong> с одобренными картой и получателем.</li>
+            <li><strong>Разобрать семь неясных профилей</strong> через QA-владельцев; не менять активные профили, пока неизвестно их происхождение.</li>
+            <li><strong>Внедрять обновления компонентов поэтапно:</strong> сначала realtime-устойчивость, затем база и веб-соединения, отчёты, push-уведомления и отдельно старое шифрование.</li>
+            <li><strong>Рассмотреть включение отключённой проверки регистраций</strong>, измерить время ответа и подтвердить доставку оповещений.</li>
+            <li><strong>Утвердить оставшиеся правила</strong> восстановления, хранения, связи аккаунтов и администрирования с ответственными за продукт, юридические вопросы и безопасность.</li>
             <li><strong>Только после этого выделять единый вход в отдельный репозиторий</strong> и начинать подключение Rent как небольшой обратимый проект.</li>
           </ol>
-          <div class="callout next-step"><strong>Рекомендация:</strong> пока не начинать широкую миграцию Rent, не удалять старые пути входа и профили профессионалов. Сначала завершить приёмку и обновления безопасности, сохраняя уже выровненную историю выпусков.</div>
+          <div class="callout next-step"><strong>Рекомендация:</strong> пока не начинать широкую миграцию Rent, не удалять старые способы входа и профили профессионалов. Сначала завершить приёмку реальных пользовательских сценариев и обновления безопасности, сохраняя выровненную историю выпусков и существующие бизнес-данные.</div>
         </section>
       </div>
 
       <footer>
-        <p>Sources / Источники: <a href="https://github.com/blookd24/API/blob/dev/docs/audit/history/2026-11-25/snapshot-current-state.md">25 November baseline</a> · <a href="https://github.com/blookd24/API/blob/dev/docs/audit/history/2026-12-29/snapshot-current-state.md">29 December snapshot</a> · <a href="https://github.com/blookd24/API/blob/dev/docs/audit/history/2026-12-29/post-snapshot-hotfix-qa-security-update.md">Final daily update</a> · <a href="https://github.com/blookd24/API/blob/dev/docs/audit/qa-fixtures/2026-12-29-incomplete-biz-registry.md">Profile review</a> · <a href="https://github.com/blookd24/API/blob/dev/docs/security/dependency-remediation-2026-12-29/roadmap.md">Component repair plan</a>. Counts are dated and are not a promise of unchanged future values.</p>
+        <p>Sources / Источники: <a href="https://github.com/blookd24/API/blob/dev/docs/audit/history/2026-11-25/snapshot-current-state.md">25 November baseline</a> · <a href="https://github.com/blookd24/API/blob/dev/docs/audit/history/2026-12-29/snapshot-current-state.md">29 December snapshot</a> · <a href="https://github.com/blookd24/API/blob/dev/docs/audit/history/2026-12-29/post-snapshot-hotfix-qa-security-update.md">Final daily update</a> · <a href="https://github.com/blookd24/API/blob/dev/docs/audit/qa-fixtures/2026-12-29-incomplete-biz-registry.md">Profile review</a> · <a href="https://github.com/blookd24/API/blob/dev/docs/security/dependency-remediation-2026-12-29/roadmap.md">Component repair plan</a>. Counts are dated and are not a promise of unchanged future values. / Числа относятся к указанной дате и могут меняться.</p>
       </footer>
     </main>
   </body>
