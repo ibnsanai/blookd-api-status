@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Blookd progress from 25 November to 29 December 2026, in English and Russian." />
+    <title>Blookd — Progress report / Отчёт о прогрессе — 29 December 2026</title>
+    <style>
+      :root{--bg:#f4f6fa;--panel:#fff;--ink:#172033;--muted:#5d687b;--line:#dce2ec;--accent:#3157c8;--ok:#14734b;--warn:#955800}
+      *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+      main{width:min(1050px,calc(100% - 30px));margin:25px auto 45px}nav{margin-bottom:12px}header,section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:13px}header{border-top:4px solid var(--accent)}
+      h1{font-size:29px;line-height:1.22;margin:0 0 8px}h2{font-size:20px;margin:0 0 9px}p,li{margin:6px 0}ul,ol{margin:6px 0;padding-left:23px}a{color:var(--accent)}.muted{color:var(--muted)}.lead{font-size:17px}.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin-bottom:8px}.done{color:var(--ok);background:#e8f6ef}.next{color:var(--warn);background:#fff4db}
+      .callout{border-left:4px solid var(--ok);background:#edf8f2;padding:11px 14px;margin-top:13px}.callout.next-step{border-left-color:var(--warn);background:#fff8e8}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.number{border:1px solid var(--line);border-radius:9px;padding:11px}.number strong{display:block;color:var(--accent);font-size:23px}.number span{color:var(--muted);font-size:12px}
+      table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:10px 8px}th{background:#f7f9fc}td:last-child{font-weight:600}.russian{border-top:3px solid var(--accent);padding-top:20px}footer{color:var(--muted);font-size:13px;padding:0 5px}
+      @media(max-width:700px){main{width:calc(100% - 16px);margin-top:10px}header,section{padding:16px}.numbers{grid-template-columns:1fr}h1{font-size:25px}table{display:block;overflow-x:auto}}
+      @media print{body{background:#fff;font-size:10.5pt}main{width:100%;margin:0}header,section{padding:12px 15px;margin-bottom:8px}.russian{break-before:page}section,tr{break-inside:avoid}nav{display:none}}
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Language / Язык"><a href="#en">English</a> · <a href="#ru">Русский</a> · <a href="../index.html">All reports / Все отчёты</a></nav>
+
+      <div id="en" lang="en">
+        <header>
+          <span class="badge done">Live and working; follow-up remains</span>
+          <h1>Blookd: what changed since 25 November</h1>
+          <p class="muted">Project manager report · 29 December 2026 · English and Russian</p>
+          <p class="lead">The live system now has separate areas for reports, notifications, website operations and shared sign-in. Existing customer and professional profiles remain usable. Account recovery and rollback were tested without deleting business history.</p>
+          <div class="callout"><strong>Bottom line:</strong> this is a major improvement in safety and readiness. The remaining work is mainly acceptance testing, security maintenance and careful preparation for Rent. The system is not being presented as “finished”.</div>
+        </header>
+
+        <section>
+          <h2>1. Before and after</h2>
+          <table>
+            <thead><tr><th>Area</th><th>25 November</th><th>29 December</th><th>Business result</th></tr></thead>
+            <tbody>
+              <tr><td>Live structure</td><td>One main service carried almost all work</td><td>Reports, notifications, website traffic and sign-in now have their own operating areas</td><td>Less interference and safer future changes</td></tr>
+              <tr><td>Sign-in and contact proof</td><td>Older sign-in paths had no shared account proof</td><td>Phone and email confirmation are independent; the shared sign-in service is live</td><td>Better account safety and one foundation for future products</td></tr>
+              <tr><td>Existing accounts</td><td>No reviewed migration had been completed</td><td>232 records were moved initially; 260 accounts are recorded now. 56 unclear historical records remain separate</td><td>No automatic account merging and no unresolved ownership conflicts</td></tr>
+              <tr><td>Recovery and reversal</td><td>No live proof of a safe return</td><td>Account deletion, restoration, session cancellation and rollback were exercised</td><td>Lower risk of permanent user or business-data loss</td></tr>
+              <tr><td>Automated checks</td><td>528 check files and 294 supported actions loaded successfully</td><td>654 check files and 328 supported actions load successfully</td><td>More behaviour is protected against accidental changes</td></tr>
+              <tr><td>External component safety</td><td>14 medium-priority warnings; none high</td><td>24 warnings, including 8 high-priority</td><td><strong>Worse: planned security maintenance is required</strong></td></tr>
+              <tr><td>Rent</td><td>Separate product with a future integration plan</td><td>Still separate; its business data and users were not changed</td><td>No premature migration; the preparation guide is preserved</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>2. What was delivered</h2>
+          <div class="numbers">
+            <div class="number"><strong>260</strong><span>accounts currently recorded by the shared sign-in service</span></div>
+            <div class="number"><strong>0</strong><span>open account-ownership conflicts</span></div>
+            <div class="number"><strong>0</strong><span>unfinished registrations awaiting repair at the time of review</span></div>
+          </div>
+          <ul>
+            <li>Reports, notifications and website work run alongside the main business system without changing existing user journeys.</li>
+            <li>New registration checks phone proof before creating an account. Email proof remains independent.</li>
+            <li>Wrong passwords, reused codes and contact conflicts are rejected without selecting another person’s account.</li>
+            <li>Existing mobile and website sessions remain compatible; returning to the previous working configuration was tested.</li>
+            <li>Recovery, social sign-in and account lifecycle issues found during real testing received follow-up fixes.</li>
+            <li>Live backups and a server recovery image were created before the first shared sign-in release.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>3. What is not finished</h2>
+          <table>
+            <thead><tr><th>Remaining item</th><th>Current fact</th><th>Why it matters</th></tr></thead>
+            <tbody>
+              <tr><td>Final phone, email and social acceptance</td><td>Provider connections work, but a new complete human QA run is still required</td><td>Users need proof that messages arrive and every screen completes correctly</td></tr>
+              <tr><td>Customer mobile regression</td><td>The earlier missing-session fix is present in the live system; the UI must be retested</td><td>The old failure is not considered closed until the application opens the home screen</td></tr>
+              <tr><td>Live payment acceptance</td><td>No approved real card and recipient were provided for a final charge/refund test</td><td>Real payment completion remains unconfirmed; no fake payment data should be used</td></tr>
+              <tr><td>Development/release alignment</td><td>15 follow-up fixes used by the live system are not yet present in the main development history</td><td>A future release must not accidentally remove those fixes</td></tr>
+              <tr><td>Automatic registration repair</td><td>The background repair check is currently disabled</td><td>The owner must decide whether and when to enable it, with monitoring</td></tr>
+              <tr><td>Unfinished professional profiles</td><td>24 current records need review</td><td>They must not be removed or promoted automatically without knowing their origin</td></tr>
+              <tr><td>Performance evidence</td><td>There is no fresh, complete response-time baseline under real load</td><td>Future growth needs measurable capacity, not assumptions</td></tr>
+              <tr><td>Special recovery and administration</td><td>Lost-contact recovery, retention rules and privileged-access strengthening remain separate work</td><td>These require product, legal and security decisions</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>4. Recommended order</h2>
+          <ol>
+            <li><strong>Bring every live fix back into the main development history</strong> and run the complete automated acceptance gate before the next release.</li>
+            <li><strong>Repeat the customer mobile journey</strong> and finish real phone, email and social sign-in checks with controlled test accounts.</li>
+            <li><strong>Complete one approved live payment and refund check</strong>, only with an authorised card and recipient.</li>
+            <li><strong>Resolve the eight high-priority component warnings</strong> and make this a recurring maintenance task.</li>
+            <li><strong>Review the disabled repair check and 24 unfinished professional profiles</strong> without changing user data automatically.</li>
+            <li><strong>Measure normal and peak response times</strong> and confirm that alerts reach the responsible owner.</li>
+            <li><strong>Only then separate the shared sign-in code into its own repository</strong> and start the Rent connection as a small, reversible project.</li>
+          </ol>
+          <div class="callout next-step"><strong>Recommendation:</strong> do not start a broad Rent migration or remove older sign-in paths yet. First close the acceptance, security and release-history gaps above.</div>
+        </section>
+      </div>
+
+      <div id="ru" class="russian" lang="ru">
+        <header>
+          <span class="badge done">Работает на реальных пользователях; остались проверки</span>
+          <h1>Blookd: что изменилось с 25 ноября</h1>
+          <p class="muted">Отчёт для проектного менеджера · 29 декабря 2026 · Русская версия</p>
+          <p class="lead">В рабочей системе теперь раздельно функционируют отчёты, уведомления, операции сайта и единый вход. Существующие профили клиентов и профессионалов продолжают работать. Восстановление аккаунта и возврат к прежней версии проверены без удаления бизнес-истории.</p>
+          <div class="callout"><strong>Главный вывод:</strong> система стала значительно безопаснее и лучше подготовлена к развитию. Остались приёмочные проверки, обновление компонентов безопасности и подготовка Rent. Проект не объявляется полностью завершённым.</div>
+        </header>
+
+        <section>
+          <h2>1. Было — стало</h2>
+          <table>
+            <thead><tr><th>Область</th><th>25 ноября</th><th>29 декабря</th><th>Результат для бизнеса</th></tr></thead>
+            <tbody>
+              <tr><td>Структура рабочей системы</td><td>Один основной сервис выполнял почти всю работу</td><td>Отчёты, уведомления, сайт и вход работают в отдельных областях</td><td>Меньше взаимного влияния и безопаснее дальнейшие изменения</td></tr>
+              <tr><td>Вход и подтверждение контактов</td><td>Не было общего доказательства владения аккаунтом</td><td>Телефон и email подтверждаются независимо; единый вход работает</td><td>Выше безопасность и одна основа для будущих продуктов</td></tr>
+              <tr><td>Существующие аккаунты</td><td>Не было проверенного переноса</td><td>Первоначально перенесено 232 записи; сейчас учтено 260 аккаунтов. 56 неясных исторических записей оставлены раздельно</td><td>Нет автоматического объединения и неразрешённых споров о владельце</td></tr>
+              <tr><td>Восстановление и откат</td><td>Не было доказательства безопасного возврата</td><td>Удаление, восстановление, отмена сессий и откат проверены</td><td>Ниже риск необратимой потери пользователя или бизнес-данных</td></tr>
+              <tr><td>Автоматические проверки</td><td>528 файлов проверок и 294 успешно загруженных действия</td><td>654 файла проверок и 328 успешно загруженных действий</td><td>Больше поведения защищено от случайных изменений</td></tr>
+              <tr><td>Безопасность внешних компонентов</td><td>14 средних предупреждений; высоких не было</td><td>24 предупреждения, включая 8 высокоприоритетных</td><td><strong>Есть ухудшение: нужен плановый security maintenance</strong></td></tr>
+              <tr><td>Rent</td><td>Отдельный продукт с планом будущей интеграции</td><td>Остаётся отдельным; его данные и пользователи не менялись</td><td>Нет преждевременной миграции; база знаний сохранена</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>2. Что сделано</h2>
+          <div class="numbers">
+            <div class="number"><strong>260</strong><span>аккаунтов учтено в едином сервисе входа</span></div>
+            <div class="number"><strong>0</strong><span>неразрешённых споров о владельце аккаунта</span></div>
+            <div class="number"><strong>0</strong><span>незавершённых регистраций, ожидающих восстановления</span></div>
+          </div>
+          <ul>
+            <li>Отчёты, уведомления и работа сайта функционируют рядом с основной системой без изменения привычных пользовательских сценариев.</li>
+            <li>Новая регистрация требует подтверждения телефона до создания аккаунта. Email подтверждается отдельно.</li>
+            <li>Неверный пароль, повторный код и занятый контакт отклоняются без выбора чужого аккаунта.</li>
+            <li>Сохранены существующие mobile и web sessions; возврат к прежней рабочей конфигурации проверен.</li>
+            <li>Ошибки recovery, social sign-in и жизненного цикла, найденные при реальном тестировании, получили последующие исправления.</li>
+            <li>До первого выпуска единого входа были созданы резервная копия БД и образ восстановления сервера.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>3. Что ещё не завершено</h2>
+          <table>
+            <thead><tr><th>Остаток</th><th>Факт</th><th>Почему это важно</th></tr></thead>
+            <tbody>
+              <tr><td>Финальная проверка phone, email и social</td><td>Подключения к провайдерам работают, но нужен новый полный QA-прогон человеком</td><td>Нужно доказать получение сообщений и корректное завершение каждого экрана</td></tr>
+              <tr><td>Повторная проверка Customer mobile</td><td>Исправление отсутствующей сессии уже находится в рабочей системе; UI нужно проверить повторно</td><td>Старый дефект не считается закрытым, пока приложение не открывает Home</td></tr>
+              <tr><td>Проверка реальной оплаты</td><td>Не предоставлены разрешённые карта и получатель для финального charge/refund</td><td>Реальная оплата пока не подтверждена; нельзя использовать вымышленные платёжные данные</td></tr>
+              <tr><td>Единство разработки и выпусков</td><td>15 последующих исправлений из рабочей системы ещё не перенесены в основную историю разработки</td><td>Следующий выпуск не должен случайно удалить эти исправления</td></tr>
+              <tr><td>Автоматическое восстановление регистраций</td><td>Фоновая проверка сейчас отключена</td><td>Владелец должен решить, когда включить её и как наблюдать результат</td></tr>
+              <tr><td>Незавершённые профили профессионалов</td><td>Текущие 24 записи требуют разбора</td><td>Нельзя удалять или активировать их автоматически без понимания происхождения</td></tr>
+              <tr><td>Доказательства производительности</td><td>Нет свежего полного замера времени ответа под реальной нагрузкой</td><td>Для роста нужны измеримые показатели, а не предположения</td></tr>
+              <tr><td>Специальное восстановление и администрирование</td><td>Восстановление при потере контактов, сроки хранения и усиление привилегированного доступа остаются отдельными задачами</td><td>Нужны решения продукта, юриста и security</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>4. Рекомендованный порядок</h2>
+          <ol>
+            <li><strong>Перенести все рабочие исправления в основную историю разработки</strong> и выполнить полный автоматический gate до следующего выпуска.</li>
+            <li><strong>Повторить путь Customer mobile</strong> и завершить реальные phone, email и social проверки на контролируемых аккаунтах.</li>
+            <li><strong>Выполнить одну разрешённую реальную оплату и возврат</strong>, только с санкционированной картой и получателем.</li>
+            <li><strong>Устранить восемь высокоприоритетных предупреждений компонентов</strong> и сделать это регулярной задачей обслуживания.</li>
+            <li><strong>Разобрать отключённую фоновую проверку и 24 незавершённых профиля</strong> без автоматического изменения пользовательских данных.</li>
+            <li><strong>Измерить обычное и пиковое время ответа</strong> и подтвердить доставку оповещений ответственному владельцу.</li>
+            <li><strong>Только после этого выделять единый вход в отдельный репозиторий</strong> и начинать подключение Rent как небольшой обратимый проект.</li>
+          </ol>
+          <div class="callout next-step"><strong>Рекомендация:</strong> пока не начинать широкую миграцию Rent и не удалять старые пути входа. Сначала закрыть пробелы в приёмке, безопасности и истории выпусков.</div>
+        </section>
+      </div>
+
+      <footer>
+        <p>Sources / Источники: <a href="https://github.com/blookd24/API/blob/dev/docs/audit/history/2026-11-25/snapshot-current-state.md">25 November baseline</a> · <a href="https://github.com/blookd24/API/blob/dev/docs/audit/history/2026-12-29/snapshot-current-state.md">29 December current-state snapshot</a>. Counts are dated and are not a promise of unchanged future values.</p>
+      </footer>
+    </main>
+  </body>
+</html>
